@@ -97,6 +97,36 @@
     margin-top: 18px;
   }
 
+  h3 {
+    margin: 26px 0 8px;
+    font-size: 19px;
+    line-height: 1.3;
+    color: #201824;
+  }
+
+  pre {
+    margin: 18px 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.7;
+    background: rgba(42, 24, 51, 0.05);
+  }
+
+  dl {
+    margin: 0 0 18px;
+  }
+
+  dt {
+    margin-top: 14px;
+    font-weight: 700;
+    color: #201824;
+  }
+
+  dd {
+    margin: 0;
+  }
+
   .closing-note {
     margin-top: 42px;
     padding-top: 24px;
@@ -144,7 +174,7 @@
   <a use:link href="/" class="back-link">← Back to 12 Triangles</a>
 
   <header class="header">
-    <div class="eyebrow">Project / November 2026</div>
+    <div class="eyebrow">Case study / November 2026</div>
     <h1>Daylight Board</h1>
     <div class="standfirst">
       A family board for the kitchen wall, built on the calendar and lists a
@@ -153,6 +183,8 @@
     <div class="meta">
       <span>Svelte</span>
       <span>Firebase</span>
+      <span>Android</span>
+      <span>FreeKiosk</span>
       <span>Personal Build</span>
     </div>
   </header>
@@ -176,10 +208,72 @@
     </figure>
 
     <section>
+      <h2>Turning a photo frame into the board</h2>
+      <p>
+        Daylight started as a NexFoto digital photo frame: a 27-inch,
+        1440 × 2560 touch panel with Android 10 underneath. Out of the box it
+        boots into its own photo app and wakes up in landscape. The goal was a
+        portrait display that starts by itself, shows only the board, and can
+        be undone. No system partition was modified.
+      </p>
+
+      <h3>1. Android Developer mode</h3>
+      <p>
+        Tapping <strong>Build number</strong> seven times in Settings unlocks
+        Developer options. Turning on USB debugging there lets a computer reach
+        the frame over ADB, the Android command-line bridge. From there, the
+        photo app was disabled rather than uninstalled, so it can come back,
+        and a standard launcher became the home screen.
+      </p>
+      <pre><code>adb devices -l
+adb shell pm disable-user --user 0 com.waophoto.smartframe
+adb shell settings put system accelerometer_rotation 0</code></pre>
+
+      <h3>2. FreeKiosk</h3>
+      <p>
+        The plan called for Fully Kiosk, but the features we needed require a
+        paid license. FreeKiosk is open source and works without Google Play
+        Services, which the frame doesn't have. Fully Kiosk had already claimed
+        Device Owner, a role only one app can hold, so it had to be cleared
+        before FreeKiosk could take over. We backed up the device policy files
+        first and checked the FreeKiosk download against its published
+        checksum.
+      </p>
+      <pre><code>adb install freekiosk-v2.0.0.apk
+adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
+      <p>
+        As Device Owner, FreeKiosk can use Android's own lock mode: it opens
+        Daylight's address full screen, hides the system bars, and asks for a
+        PIN to leave.
+      </p>
+
+      <h3>3. Start-up scripts</h3>
+      <p>
+        Portrait would not survive a reboot. The firmware pins the screen to
+        landscape until the photo app announces that it is running, and that
+        app was now disabled. Even after the announcement, Android rechecks the
+        rotation only when the setting changes value.
+      </p>
+      <p>
+        The start-up logic lives in a tiny Android helper app. At boot it sends
+        the announcement the firmware is waiting for, then flips the rotation
+        setting from 1 to 0. The first version waited for Android's usual
+        boot-completed signal, which sat behind a 60-second system hang and
+        left the frame sideways for about 90 seconds. Listening for the earlier
+        locked-boot signal fixed that. On both boots we timed, portrait was set
+        about three seconds before the launcher appeared.
+      </p>
+      <p>
+        The boot animation still plays in landscape for about 22 seconds.
+        Removing it meant editing the system partition on a device with no
+        recovery buttons, so we left it alone.
+      </p>
+    </section>
+
+    <section>
       <h2>What the wall is for</h2>
       <p>
-        Daylight runs on a 27-inch touch panel hung in portrait. Walking past,
-        you can read what is happening today, who needs to be where, and what
+        Walking past, you can read what is happening today, who needs to be where, and what
         is left on the grocery list. Kids tick off chores and collect stars
         without signing in to anything. Adults use the same app on their phones.
       </p>
@@ -187,6 +281,13 @@
         The board is furniture first. The smallest text on the wall is 24
         pixels, touch targets are at least 64, and most actions are meant to
         take one or two taps.
+      </p>
+      <p>
+        Beyond the week, chores, and lists, there are meals, rewards,
+        countdowns, weather, and clock timers. A cooking view keeps the recipe
+        on screen while a timer runs over it. When nobody is using the board it
+        becomes a photo album, pairing landscape photos two to a page, and it
+        dims itself overnight.
       </p>
     </section>
 
@@ -204,6 +305,19 @@
         sync now checks that the record is still the version it read before
         writing.
       </p>
+      <p>
+        Scheduled jobs copy Google Calendar into Firestore every five minutes
+        and Tasks and Sheets every two. Chores need the same care: a retried
+        write must not pay a child twice. Completions carry stable identifiers,
+        so one tap earns its stars once.
+      </p>
+      <p>
+        Four end-to-end scenarios follow whole household actions through the
+        real sync code, against a fake Google account and a synthetic family.
+        They start from an empty database, and that caught a bug the earlier
+        tests had missed: sync was dropping an ID the screens depended on, and
+        the old sample data had always included it.
+      </p>
     </section>
 
     <section>
@@ -217,8 +331,17 @@
         Speed came from removing repeated work. Chores was expanding the same
         recurring dates for several people and days. Reusing those dates took
         the first visit from about 500 to about 150 milliseconds, measured in a
-        browser test with the CPU throttled six times. That is a development
-        measurement; it was not taken on the panel itself.
+        browser test with the CPU throttled six times. Keeping visited screens
+        mounted cut the return to Chores from roughly 750 to 30 milliseconds
+        under the same throttle. These are development measurements; they were
+        not taken on the panel itself.
+      </p>
+      <p>
+        Motion follows the spring timings of Fluid Functionalism, ported to
+        what Chrome 111 can run, and respects reduced motion. Reminders go to
+        phones, because the panel cannot receive web push. If the network
+        drops, the board shows its saved copy and queues supported changes
+        until it reconnects.
       </p>
     </section>
 
@@ -231,9 +354,66 @@
         server, so the device on the wall never holds them.
       </p>
       <p>
+        An adult pairs the wall from a phone, which gives it a limited identity
+        of its own. Settings and other adult actions on the wall sit behind a
+        PIN. Adults sign in on their phones, where they can also upload photos
+        for the screensaver.
+      </p>
+      <p>
         An AI assistant called KIDA helps keep things current, such as turning
         a school message into a calendar event. Its instructions are to propose
         changes to anything a person created and leave the decision to an adult.
+      </p>
+    </section>
+
+    <section>
+      <h2>How we built it</h2>
+      <p>
+        Daylight was planned as small tasks and built with Claude Code, each
+        piece of work in its own branch. More than 300 commits and 80 pull
+        requests landed between November 13 and 26, 2026. A person approved the
+        mocks and checked builds on the panel. The first version of the app was
+        Angular; a later port to Svelte 5 and Vite kept the screens and the
+        Chrome 111 requirement.
+      </p>
+
+      <h3>Skills we used</h3>
+      <dl>
+        <dt>Impeccable</dt>
+        <dd>
+          Shaped the design brief, documented the design system from the
+          finished mocks, and ran the finish review on each screen.
+        </dd>
+        <dt>Grill Me and Grilling</dt>
+        <dd>
+          Questioned a batch of feature requests until they became
+          implementation plans an agent could pick up.
+        </dd>
+        <dt>Improve Codebase Architecture and Codebase Design</dt>
+        <dd>
+          Found seven places to simplify. One result is a single module for the
+          chore rules that four screens had each been handling.
+        </dd>
+        <dt>Ponytail Audit</dt>
+        <dd>
+          Reviewed the whole repository and led to fixes for blank spreadsheet
+          cells and taps on list items that were still being saved.
+        </dd>
+        <dt>Diagram Design</dt>
+        <dd>
+          Drew the architecture diagram of devices, Firebase, and the family's
+          Google account.
+        </dd>
+        <dt>Dataviz</dt>
+        <dd>
+          Guided the project timeline, built from the commits and our
+          conversations.
+        </dd>
+      </dl>
+      <p>
+        Claude Code's <code>/goal</code> command carried two of the larger
+        jobs, the frame conversion and the Svelte port, by checking the work
+        against a written definition of done.
       </p>
     </section>
 

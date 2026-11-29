@@ -117,7 +117,7 @@
       title: 'Daylight Board',
       href: '/daylight',
       internal: true,
-      label: 'Project',
+      label: 'Case study',
       description:
         'A family board for the kitchen wall, built on the calendar and lists a family already owns',
       heroMode: 'image',
