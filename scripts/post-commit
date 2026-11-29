@@ -1,6 +1,9 @@
 #!/bin/sh
 set -e
 
+# Commits on any other branch, or a detached HEAD, must not publish the site.
+[ "$(git branch --show-current)" = "main" ] || exit 0
+
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
