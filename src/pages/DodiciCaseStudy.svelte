@@ -121,7 +121,8 @@
 
   @media (max-width: 760px) {
     .page {
-      padding-top: 28px;
+      /* Clears the 42px fixed nav bar. */
+      padding-top: 70px;
     }
 
     article {

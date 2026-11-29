@@ -8,6 +8,7 @@
 
   const Contact = wrap({ asyncComponent: () => import('./pages/Contact.svelte') })
   const Post = wrap({ asyncComponent: () => import('./pages/Post.svelte') })
+  const Daylight = wrap({ asyncComponent: () => import('./pages/Daylight.svelte') })
   const LegacyCaseStudy = wrap({ asyncComponent: () => import('./pages/LegacyCaseStudy.svelte') })
 
   /**
@@ -102,6 +103,7 @@
         '/': Home,
         '/about': About,
         '/contact': Contact,
+        '/daylight': Daylight,
         '/dodici': DodiciBlog,
         '/dodici/case-study': LegacyCaseStudy,
         '/dodici/:slug': Post,
