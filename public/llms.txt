@@ -11,6 +11,7 @@
 - Home: https://12triangles.com/
 - About: https://12triangles.com/#/about
 - Contact / client intake: https://12triangles.com/#/contact
+- Daylight Board project: https://12triangles.com/#/daylight
 - Dodici Blog: https://12triangles.com/#/dodici
 - Dodici Case Study: https://12triangles.com/#/dodici/case-study
 

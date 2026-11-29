@@ -23,7 +23,7 @@
 
   const logoDropShadow = 'drop-shadow(0 10px 30px rgba(42, 24, 51, 0.08))'
 
-  function logoTransition(node, { duration = 480 } = {}) {
+  function logoTransition(node, { duration = 480, shadow = logoDropShadow } = {}) {
     return {
       duration,
       easing: cubicOut,
@@ -31,7 +31,7 @@
         const opacity = t
         const blur = 14 * (1 - t)
         const saturate = 0.95 + 0.07 * t
-        return `opacity: ${opacity}; filter: ${logoDropShadow} blur(${blur}px) saturate(${saturate});`
+        return `opacity: ${opacity}; filter: ${shadow} blur(${blur}px) saturate(${saturate});`
       }
     }
   }
@@ -50,6 +50,7 @@
   const projects = [
     {
       id: 'dodici',
+      hidden: true,
       title: 'AI Systems',
       href: '/dodici',
       internal: true,
@@ -110,8 +111,24 @@
       heroImage: '/assets/flairBackground.jpg',
       heroBlur:
         'radial-gradient(circle at 18% 22%, rgba(255,255,255,0.22), transparent 26%), radial-gradient(circle at 82% 26%, rgba(170,132,255,0.3), transparent 28%), radial-gradient(circle at 60% 82%, rgba(76,41,126,0.3), transparent 32%)'
+    },
+    {
+      id: 'daylight',
+      title: 'Daylight Board',
+      href: '/daylight',
+      internal: true,
+      label: 'Project',
+      description:
+        'A family board for the kitchen wall, built on the calendar and lists a family already owns',
+      heroMode: 'image',
+      logo: '/assets/daylight.svg',
+      // The Daylight brand guide forbids shadows on the logo.
+      flatLogo: true,
+      heroTitle: 'Daylight Board',
+      heroSubtitle: 'The whole week, readable from the doorway',
+      heroTint: 'linear-gradient(135deg, #fbf7ee, #fbf7ee)'
     }
-  ]
+  ].filter((project) => !project.hidden)
 
   let hoveredProject = $state(null)
   let lastHoveredProject = $state(null)
@@ -270,6 +287,11 @@
     filter: drop-shadow(0 10px 30px rgba(42, 24, 51, 0.08));
   }
 
+  .hero-logo.is-flat {
+    filter: none;
+    max-width: 100%;
+  }
+
   .hero-subtitle {
     max-width: 56ch;
     margin: 32px auto 0;
@@ -284,7 +306,7 @@
 
   .project-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(260px, 33%), 1fr));
     gap: 0;
     border-top: 1px solid rgba(42, 24, 51, 0.1);
     list-style: none;
@@ -399,7 +421,8 @@
             {#key activeHero.id}
               <img
                 class="hero-logo"
-                in:logoTransition
+                class:is-flat={activeHero.flatLogo}
+                in:logoTransition={{ shadow: activeHero.flatLogo ? '' : logoDropShadow }}
                 src={activeHero.logo}
                 alt={activeHero.title}
                 decoding="async" />
