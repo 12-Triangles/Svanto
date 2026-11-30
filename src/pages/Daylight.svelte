@@ -3,8 +3,27 @@
 </svelte:head>
 
 <script>
-  import { onMount } from 'svelte'
+  import { onMount, tick } from 'svelte'
   import { link } from 'svelte-spa-router'
+
+  // The demo is static files with no backend, rebuilt from the Moonlight repo (docs/runbook.md).
+  const BOARD_WIDTH = 810
+  const BOARD_HEIGHT = 1440
+
+  let demoOpen = $state(false)
+  let demoRun = $state(0)
+  let demoWidth = $state(0)
+  let pageWidth = $state(0)
+  let startButton = $state()
+  // Below the page's own breakpoint the demo draws the phone app instead of the wall board.
+  const phone = $derived(pageWidth <= 760)
+  const scale = $derived(demoWidth / BOARD_WIDTH)
+
+  async function closeDemo() {
+    demoOpen = false
+    await tick()
+    startButton?.focus()
+  }
 
   onMount(() => {
     window.scrollTo(0, 0)
@@ -157,6 +176,60 @@
     color: #5a4f60;
   }
 
+  .demo-frame {
+    position: relative;
+    max-width: 540px;
+    margin: 24px auto 0;
+    overflow: hidden;
+    border: 1px solid rgba(42, 24, 51, 0.1);
+  }
+
+  .demo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .demo-frame iframe {
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+  }
+
+  .demo-cover {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(32, 24, 36, 0.35);
+  }
+
+  .demo button {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: #6f1f8f;
+    cursor: pointer;
+  }
+
+  .demo button:focus-visible {
+    outline: 3px solid #201824;
+    outline-offset: 2px;
+  }
+
+  .demo-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
   @media (max-width: 760px) {
     .page {
       /* Clears the 42px fixed nav bar. */
@@ -169,6 +242,8 @@
     }
   }
 </style>
+
+<svelte:window bind:innerWidth={pageWidth} />
 
 <div class="page">
   <a use:link href="/" class="back-link">← Back to 12 Triangles</a>
@@ -206,6 +281,48 @@
         schedule are sample data.
       </figcaption>
     </figure>
+
+    <section class="demo">
+      <h2>Try it</h2>
+      <p>
+        This is the real app with a sample family. It runs only in your browser,
+        connects to nothing, and forgets everything when you reset or leave.
+        Adult areas ask for a PIN; any four digits open them here.
+      </p>
+      <div
+        class="demo-frame"
+        bind:clientWidth={demoWidth}
+        style:height={demoOpen ? (phone ? '640px' : `${BOARD_HEIGHT * scale}px`) : null}>
+        {#if demoOpen}
+          {#key demoRun}
+            <!-- No allow-same-origin: the demo gets an opaque origin, apart from this site. Its forms
+                 are handled in script; the CSP in firebase.json stops any real submission. -->
+            <iframe
+              src="/daylight-demo/index.html"
+              title="Daylight live demo"
+              sandbox="allow-scripts allow-forms"
+              referrerpolicy="no-referrer"
+              width={phone ? demoWidth : BOARD_WIDTH}
+              height={phone ? 640 : BOARD_HEIGHT}
+              style:transform={phone ? null : `scale(${scale})`}
+              onload={(event) => event.currentTarget.focus({ preventScroll: true })}></iframe>
+          {/key}
+        {:else}
+          <img src="/assets/daylight-home.png" width="720" height="1280" alt="" />
+          <div class="demo-cover">
+            <button type="button" bind:this={startButton} onclick={() => (demoOpen = true)}>
+              Try the live demo
+            </button>
+          </div>
+        {/if}
+      </div>
+      {#if demoOpen}
+        <div class="demo-actions">
+          <button type="button" onclick={() => demoRun++}>Reset demo</button>
+          <button type="button" onclick={closeDemo}>Close demo</button>
+        </div>
+      {/if}
+    </section>
 
     <section>
       <h2>Turning a photo frame into the board</h2>

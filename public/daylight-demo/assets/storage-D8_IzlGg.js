@@ -1,0 +1,1 @@
+import{a as e,r as t,u as n}from"./index-CvuYv2wK.js";var r=n(t);t.options.projectId?.startsWith(`demo-`)&&e(r,location.hostname,9199);export{r as storage};
