@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: 12 Triangles",
+  "extensions": {
+    "colorMeta": {
+      "blush-ground": { "role": "neutral", "displayName": "Blush Ground", "canonical": "#f4eaec", "tonalRamp": ["oklch(15% 0.012 355)", "oklch(27% 0.012 355)", "oklch(39% 0.012 355)", "oklch(51% 0.012 355)", "oklch(63% 0.012 355)", "oklch(75% 0.012 355)", "oklch(87% 0.012 355)", "oklch(95% 0.012 355)"] },
+      "ink": { "role": "neutral", "displayName": "Plum Ink", "canonical": "#201824", "tonalRamp": ["oklch(15% 0.025 318)", "oklch(21% 0.025 318)", "oklch(33% 0.025 318)", "oklch(45% 0.025 318)", "oklch(57% 0.025 318)", "oklch(69% 0.025 318)", "oklch(82% 0.025 318)", "oklch(95% 0.012 318)"] },
+      "text": { "role": "neutral", "displayName": "Plum Text", "canonical": "#403547", "tonalRamp": ["oklch(15% 0.03 318)", "oklch(25% 0.03 318)", "oklch(34% 0.03 318)", "oklch(45% 0.03 318)", "oklch(57% 0.03 318)", "oklch(69% 0.03 318)", "oklch(82% 0.02 318)", "oklch(95% 0.01 318)"] },
+      "muted": { "role": "neutral", "displayName": "Dusk Muted", "canonical": "#6a5d70", "tonalRamp": ["oklch(15% 0.03 318)", "oklch(27% 0.03 318)", "oklch(39% 0.03 318)", "oklch(48% 0.03 318)", "oklch(60% 0.03 318)", "oklch(72% 0.03 318)", "oklch(84% 0.02 318)", "oklch(95% 0.01 318)"] },
+      "studio-purple": { "role": "primary", "displayName": "Studio Purple", "canonical": "#6f1f8f", "tonalRamp": ["oklch(15% 0.08 318)", "oklch(27% 0.12 318)", "oklch(40% 0.16 318)", "oklch(51% 0.18 318)", "oklch(63% 0.16 318)", "oklch(75% 0.12 318)", "oklch(87% 0.06 318)", "oklch(95% 0.025 318)"] },
+      "studio-purple-deep": { "role": "primary", "displayName": "Deep Studio Purple", "canonical": "#5a1874", "tonalRamp": ["oklch(15% 0.08 318)", "oklch(27% 0.12 318)", "oklch(35% 0.14 318)", "oklch(51% 0.18 318)", "oklch(63% 0.16 318)", "oklch(75% 0.12 318)", "oklch(87% 0.06 318)", "oklch(95% 0.025 318)"] },
+      "gradient-pink": { "role": "secondary", "displayName": "Signal Pink", "canonical": "#eb6c85", "tonalRamp": ["oklch(15% 0.06 10)", "oklch(27% 0.1 10)", "oklch(39% 0.13 10)", "oklch(51% 0.16 10)", "oklch(68% 0.16 10)", "oklch(78% 0.11 10)", "oklch(88% 0.06 10)", "oklch(95% 0.025 10)"] },
+      "gradient-violet": { "role": "secondary", "displayName": "Orchid", "canonical": "#c265e8", "tonalRamp": ["oklch(15% 0.07 315)", "oklch(27% 0.12 315)", "oklch(39% 0.16 315)", "oklch(51% 0.2 315)", "oklch(65% 0.2 315)", "oklch(76% 0.13 315)", "oklch(87% 0.07 315)", "oklch(95% 0.03 315)"] },
+      "nav-charcoal": { "role": "neutral", "displayName": "Nav Charcoal", "canonical": "#222222", "tonalRamp": ["oklch(15% 0 0)", "oklch(24% 0 0)", "oklch(36% 0 0)", "oklch(48% 0 0)", "oklch(60% 0 0)", "oklch(72% 0 0)", "oklch(84% 0 0)", "oklch(95% 0 0)"] },
+      "rule": { "role": "neutral", "displayName": "Plum Hairline", "canonical": "rgba(42, 24, 51, 0.12)" },
+      "field-white": { "role": "neutral", "displayName": "Field White", "canonical": "rgba(255, 255, 255, 0.95)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Case study title, uppercase and balanced, once per page." },
+      "headline": { "displayName": "Headline", "purpose": "Article section headings; 26px under 960px; feed the contents rail." },
+      "title": { "displayName": "Title", "purpose": "Article subsections." },
+      "standfirst": { "displayName": "Standfirst", "purpose": "One-sentence summary under the title, 30ch max." },
+      "body": { "displayName": "Body", "purpose": "Article prose at a 680px measure; 17px/1.8 under 960px." },
+      "caption": { "displayName": "Caption", "purpose": "Figure captions, demo notes, rail entries." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked data labels: facts, back link, Contents summary, project meta." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-glide", "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Contents marker gliding between rail entries; removed under reduced motion." },
+      { "name": "ease-state", "value": "200ms ease-out", "purpose": "Colour and fill changes on rail links, buttons, chips, and the disclosure chevron." }
+    ],
+    "breakpoints": [
+      { "name": "case-study", "value": "960px" },
+      { "name": "home", "value": "860px" },
+      { "name": "nav-compact", "value": "320px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nav Brand",
+      "kind": "nav",
+      "refersTo": "nav-brand",
+      "description": "Fixed charcoal bar with the gradient brand block on the left.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-brand\">12 Triangles</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: stretch; min-height: 42px; background: #222222; font-family: Inter, sans-serif; } .ds-nav-brand { display: flex; align-items: center; padding: 12px; color: #ffffff; text-decoration: none; font-weight: 700; text-transform: uppercase; background: linear-gradient(219.01deg, #eb6c85 0%, #c265e8 100%); } .ds-nav-brand:hover { filter: brightness(1.06); } .ds-nav-brand:focus-visible { outline: 2px solid #6f1f8f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink fill, square, uppercase; the Contact submit.",
+      "html": "<button class=\"ds-btn-primary\">Submit intake</button>",
+      "css": ".ds-btn-primary { border: none; background: #201824; color: #fff; padding: 14px 18px; font-family: Inter, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; } .ds-btn-primary:focus-visible { outline: 2px solid #6f1f8f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Studio purple fill with ghost toggle variant; the Daylight demo controls.",
+      "html": "<div class=\"ds-btn-row\"><button class=\"ds-btn-accent\">Start the demo</button><button class=\"ds-btn-accent ds-btn-ghost\">Phone</button></div>",
+      "css": ".ds-btn-row { display: flex; gap: 12px; } .ds-btn-accent { min-height: 44px; padding: 0 22px; border: 0; font-family: Inter, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ffffff; background: #6f1f8f; cursor: pointer; transition: background-color 200ms ease-out; } .ds-btn-accent:hover { background: #5a1874; } .ds-btn-accent:focus-visible { outline: 2px solid #6f1f8f; outline-offset: 3px; } .ds-btn-ghost { color: #6f1f8f; background: transparent; box-shadow: inset 0 0 0 2px #6f1f8f; } .ds-btn-ghost:hover { background: rgba(111, 31, 143, 0.08); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square field with plum hairline and soft purple focus ring.",
+      "html": "<input class=\"ds-input\" placeholder=\"Company name\" />",
+      "css": ".ds-input { width: 100%; box-sizing: border-box; border: 1px solid rgba(42, 24, 51, 0.14); background: rgba(255, 255, 255, 0.95); color: #241d28; padding: 13px 14px; font-family: Inter, sans-serif; line-height: 1.5; border-radius: 0; } .ds-input:focus { outline: none; border-color: rgba(111, 31, 143, 0.55); box-shadow: 0 0 0 3px rgba(111, 31, 143, 0.08); }"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square toggle chip; selected state turns purple.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-active\">Workflow automation</button><button class=\"ds-chip\">Product design</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 10px; } .ds-chip { border: 1px solid rgba(42, 24, 51, 0.14); background: rgba(255, 255, 255, 0.95); padding: 10px 12px; font-family: Inter, sans-serif; color: #372d3d; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease; } .ds-chip:hover { border-color: rgba(111, 31, 143, 0.55); } .ds-chip:focus-visible { outline: 2px solid #6f1f8f; outline-offset: 3px; } .ds-chip-active { border-color: rgba(111, 31, 143, 0.55); color: #6f1f8f; background: rgba(111, 31, 143, 0.07); }"
+    },
+    {
+      "name": "Cover Split with Product Plate",
+      "kind": "custom",
+      "refersTo": "cover-split",
+      "description": "Case study first screen: product plate left in its own ground, title and standfirst right.",
+      "html": "<header class=\"ds-cover\"><div class=\"ds-cover-intro\"><h1>Daylight Board</h1><p>A family wall board built from a photo frame.</p></div><div class=\"ds-plate\"><div class=\"ds-plate-media\"></div></div></header>",
+      "css": ".ds-cover { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); grid-template-areas: 'plate intro'; column-gap: 56px; padding: 24px; background: #f4eaec; font-family: Inter, sans-serif; border-bottom: 1px solid rgba(42, 24, 51, 0.12); } .ds-cover-intro { grid-area: intro; align-self: end; } .ds-cover h1 { margin: 0 0 20px; font-size: 44px; font-weight: 700; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; color: #201824; } .ds-cover p { margin: 0; max-width: 30ch; font-size: 21px; line-height: 1.6; color: #493f4f; } .ds-plate { grid-area: plate; background: #fbf7ee; padding: 24px; } .ds-plate-media { aspect-ratio: 9 / 16; max-width: 160px; margin: 0 auto; border: 1px solid rgba(38, 40, 43, 0.12); background: #ffffff; }"
+    },
+    {
+      "name": "Fact List",
+      "kind": "custom",
+      "refersTo": "fact-label",
+      "description": "Hairline definition list of real facts beside the cover.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Built</dt><dd>Nov 13 to 26, 2026</dd></div><div><dt>Source</dt><dd><a href=\"#\">12-Triangles/Daylight</a></dd></div></dl>",
+      "css": ".ds-facts { margin: 0; border-top: 1px solid rgba(42, 24, 51, 0.12); font-family: Inter, sans-serif; } .ds-facts div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(42, 24, 51, 0.12); } .ds-facts dt { padding-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6a5d70; } .ds-facts dd { margin: 0; font-size: 16px; line-height: 1.5; color: #201824; } .ds-facts a { color: #6f1f8f; text-underline-offset: 0.18em; text-decoration-thickness: 1px; } .ds-facts a:hover { text-decoration-thickness: 2px; } .ds-facts a:focus-visible { outline: 2px solid #6f1f8f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Contents Rail",
+      "kind": "nav",
+      "refersTo": "contents-marker",
+      "description": "Sticky contents rail; a 3px gradient marker glides to the current section.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Contents\"><span class=\"ds-marker\"></span><ol><li><a href=\"#\">The wall</a></li><li><a href=\"#\" aria-current=\"location\">Following the oat milk</a></li><li class=\"ds-sub\"><a href=\"#\">Setup</a></li></ol></nav>",
+      "css": ".ds-rail { position: relative; width: 210px; padding-left: 16px; border-left: 1px solid rgba(42, 24, 51, 0.12); font-family: Inter, sans-serif; font-size: 14px; line-height: 1.4; } .ds-rail ol { margin: 0; padding: 0; list-style: none; } .ds-rail li + li { margin-top: 2px; } .ds-rail .ds-sub { padding-left: 12px; font-size: 13px; } .ds-rail a { display: block; padding: 5px 0; text-decoration: none; color: #6a5d70; transition: color 200ms ease-out; } .ds-rail a:hover, .ds-rail a[aria-current] { color: #201824; } .ds-rail a[aria-current] { font-weight: 700; } .ds-rail a:focus-visible { outline: 2px solid #6f1f8f; outline-offset: 3px; } .ds-marker { position: absolute; left: -2px; top: 0; width: 3px; height: 29px; border-radius: 3px; background: linear-gradient(180deg, #eb6c85 0%, #c265e8 100%); transform: translateY(31px); transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-rail:hover .ds-marker { transform: translateY(0); } @media (prefers-reduced-motion: reduce) { .ds-marker, .ds-rail a { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Receipts on Blush Paper",
+    "overview": "The studio frame is quiet and square: a warm blush ground, near-black plum ink, Inter in exactly two weights, and a single purple that carries every link and active state. The frame stays the same on every page so that the work inside it can be loud in its own voice. A product appears on a flat plate filled with that product's own brand ground, and the studio's chrome never paints over it.\n\nDensity is editorial rather than dashboard. Long-form reading runs in a held measure (680px) at generous leading; structure comes from thin plum hairlines, uppercase tracked labels, and whitespace, not from cards or fills. The pink-to-violet gradient is the studio's signature and is spent sparingly: on the brand block in the nav and on the one moving marker in a case study's contents rail.\n\nThe world is flat. Corners are square everywhere except the 3px pill of the contents marker. Depth, where it exists, belongs to a product's own media, not to the studio.",
+    "keyCharacteristics": [
+      "Blush ground, plum ink, one purple voice.",
+      "Inter Bold and Regular only; uppercase display titles; small tracked uppercase labels.",
+      "Hairline rules instead of boxes; square corners.",
+      "The gradient appears once per view as a mark, never as a fill behind content.",
+      "Products show on flat plates in their own brand colours."
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Purple is the only interactive colour. Anything clickable in the studio frame is purple or becomes purple on hover; nothing else is.", "section": "colors" },
+      { "name": "The Spent Gradient Rule", "body": "The pink-to-orchid gradient is a mark, not a surface. One instance per view beyond the nav brand, and never behind text.", "section": "colors" },
+      { "name": "The Own Ground Rule", "body": "A product plate takes the product's own brand ground (Daylight uses its warm cream, the default is white) and the product's own brand rules, including no shadow on a logo whose guide forbids it.", "section": "colors" },
+      { "name": "The Two Weights Rule", "body": "Only the shipped Inter Regular and Inter Bold faces exist. Never request 500 or 600; the browser will synthesize them.", "section": "typography" },
+      { "name": "The Label Is Data Rule", "body": "Uppercase tracked labels name real data beside them (a fact, a link destination, a date). They do not float above headings as decoration.", "section": "typography" },
+      { "name": "The Flat Frame Rule", "body": "Studio chrome, rules, facts, rails, and buttons sit flat on the blush ground. If something needs separation, use a hairline or space.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every page on blush ground with plum ink and text, and keep links studio purple with 1px underlines that thicken to 2px on hover.",
+      "Do put a product on a flat plate in its own brand ground and respect its brand guide (Daylight's logo takes no shadow).",
+      "Do use the gradient only for the nav brand block and a single moving or marking element per view.",
+      "Do hold article prose to a 680px measure at 18px and 1.85 leading, and separate structure with 1px plum hairlines.",
+      "Do keep every corner square except the 3px contents marker.",
+      "Do honour reduced motion by dropping the marker glide and smooth scroll."
+    ],
+    "donts": [
+      "Don't request Inter weights other than 400 and 700.",
+      "Don't fill a surface, card, or text background with the gradient.",
+      "Don't add shadows to studio chrome, facts, rails, plates, or buttons.",
+      "Don't place uppercase eyebrows or kickers above headings; labels sit beside the data they name.",
+      "Don't introduce a second interactive colour alongside studio purple."
+    ]
+  }
+}

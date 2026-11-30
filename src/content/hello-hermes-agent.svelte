@@ -1,29 +1,4 @@
 <style>
-  article {
-    font-size: 18px;
-    line-height: 1.95;
-    color: #403547;
-  }
-
-  article section + section {
-    margin-top: 34px;
-  }
-
-  h2 {
-    margin: 0 0 12px;
-    font-size: 28px;
-    line-height: 1.2;
-    color: #201824;
-  }
-
-  p {
-    margin: 0;
-  }
-
-  p + p {
-    margin-top: 18px;
-  }
-
   ul {
     margin: 0;
     padding-left: 22px;
@@ -51,20 +26,14 @@
   }
 
   @media (max-width: 760px) {
-    article {
-      font-size: 17px;
-      line-height: 1.85;
-    }
-
     blockquote {
       font-size: 20px;
     }
   }
 </style>
 
-<article>
   <section>
-    <h2>The problem with most assistants</h2>
+    <h2 id="the-problem-with-most-assistants" tabindex="-1">The problem with most assistants</h2>
     <p>
       Most AI assistants are still optimized for isolated interactions. They
       answer the prompt in front of them, but they do not reliably carry
@@ -79,7 +48,7 @@
   </section>
 
   <section>
-    <h2>What Dodici is meant to become</h2>
+    <h2 id="what-dodici-is-meant-to-become" tabindex="-1">What Dodici is meant to become</h2>
     <p>
       Dodici is being shaped as something more useful than a chat interface. It
       is intended to function like a business partner with memory: a system
@@ -94,7 +63,7 @@
   </section>
 
   <section>
-    <h2>Core principles</h2>
+    <h2 id="core-principles" tabindex="-1">Core principles</h2>
     <ul>
       <li>
         <strong>Continuity matters.</strong> Context should compound over
@@ -124,7 +93,7 @@
   </section>
 
   <section>
-    <h2>Why this matters for a small business</h2>
+    <h2 id="why-this-matters-for-a-small-business" tabindex="-1">Why this matters for a small business</h2>
     <p>
       In a small team, every context switch has a cost. Strategy, delivery,
       client work, internal tools, product bets, and experiments all compete
@@ -138,7 +107,7 @@
   </section>
 
   <section>
-    <h2>What comes next</h2>
+    <h2 id="what-comes-next" tabindex="-1">What comes next</h2>
     <p>
       This is the first post in a broader Dodici blog. Future entries can go
       deeper into workflow design, memory systems, product execution patterns,
@@ -146,7 +115,6 @@
       genuinely useful inside a real operating environment.
     </p>
   </section>
-</article>
 
 <div class="closing-note">
   This page is intended as the foundation for a longer-running archive of

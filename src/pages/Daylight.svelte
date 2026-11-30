@@ -3,8 +3,8 @@
 </svelte:head>
 
 <script>
-  import { onMount, tick } from 'svelte'
-  import { link } from 'svelte-spa-router'
+  import { tick } from 'svelte'
+  import CaseStudy, { jumpTo } from '../lib/CaseStudy.svelte'
 
   // The demo is static files with no backend, rebuilt from the Moonlight repo (docs/runbook.md).
   const BOARD_WIDTH = 810
@@ -35,282 +35,53 @@
   }
 
   const REPO = 'https://github.com/12-Triangles/Daylight'
-  const toc = [
-    { id: 'try-it', label: 'Try it' },
-    {
-      id: 'photo-frame',
-      label: 'Turning a photo frame into the board',
-      children: [
-        { id: 'developer-mode', label: 'Android Developer mode' },
-        { id: 'freekiosk', label: 'FreeKiosk' },
-        { id: 'start-up-scripts', label: 'Start-up scripts' },
-      ],
-    },
-    { id: 'the-wall', label: 'What the wall is for' },
-    { id: 'oat-milk', label: 'Following the oat milk' },
-    { id: 'frozen-browser', label: 'Building for a frozen browser' },
-    { id: 'owned-by-the-family', label: 'Owned by the family' },
-    {
-      id: 'how-we-built-it',
-      label: 'How we built it',
-      children: [{ id: 'skills', label: 'Skills we used' }],
-    },
-    {
-      id: 'setup',
-      label: 'Set it up yourself',
-      children: [
-        { id: 'setup-demo', label: 'Try the local demo' },
-        { id: 'setup-household', label: 'Run your own household' },
-        { id: 'setup-pair', label: 'Pair a display' },
-        { id: 'setup-wall', label: 'Put it on the wall' },
-        { id: 'setup-develop', label: 'Develop and contribute' },
-      ],
-    },
+  const facts = [
+    { label: 'Published', value: 'November 2026' },
+    { label: 'Built', value: 'November 13–26, 2026' },
+    { label: 'Stack', value: 'Svelte, Firebase, Android, FreeKiosk' },
+    { label: 'Scope', value: 'Personal build, open source' },
+    { label: 'Source', value: '12-Triangles/Daylight', href: REPO },
   ]
-
-  // Routes live in the hash (svelte-spa-router), so in-page links scroll by script instead of changing it.
-  function jumpTo(event, id) {
-    event.preventDefault()
-    const target = document.getElementById(id)
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
-    target.focus({ preventScroll: true })
-  }
-
-  onMount(() => {
-    window.scrollTo(0, 0)
-  })
 </script>
 
 <style>
-  .page {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 56px 24px 88px;
-    color: #241d28;
-  }
-
-  .back-link {
-    display: inline-block;
-    margin-bottom: 28px;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 11px;
-    font-weight: 700;
-    color: #6f1f8f;
-  }
-
-  .header {
-    padding-bottom: 28px;
-    border-bottom: 1px solid rgba(42, 24, 51, 0.1);
-    margin-bottom: 34px;
-  }
-
-  .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-size: 11px;
-    font-weight: 700;
-    color: #7c6b82;
-    margin-bottom: 14px;
-  }
-
-  h1 {
-    margin: 0 0 16px;
-    font-size: clamp(42px, 7vw, 72px);
-    line-height: 0.95;
-    color: #201824;
-    text-transform: uppercase;
-  }
-
-  .standfirst {
-    font-size: 20px;
-    line-height: 1.8;
-    color: #493f4f;
-    max-width: 34ch;
-  }
-
-  .meta {
-    margin-top: 20px;
+  .demo {
     display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #8b7a91;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
   }
 
-  .source-link {
-    margin: 16px 0 0;
-    font-size: 15px;
-    color: #5a4f60;
+  .demo-top {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .source-link a,
-  .toc a {
-    color: #6f1f8f;
-  }
-
-  .toc {
-    margin-bottom: 40px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid rgba(42, 24, 51, 0.1);
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  .toc ol {
-    margin: 0;
-    padding-left: 22px;
-  }
-
-  .toc ol ol {
-    padding-left: 20px;
-    font-size: 15px;
-  }
-
-  .toc a {
-    text-decoration: none;
-  }
-
-  .toc a:hover {
-    text-decoration: underline;
-  }
-
-  /* Keeps jumped-to headings clear of the fixed nav bar. */
-  article [id] {
-    scroll-margin-top: 64px;
-  }
-
-  article [id]:focus {
-    outline: none;
-  }
-
-  article {
-    font-size: 18px;
-    line-height: 1.95;
-    color: #403547;
-  }
-
-  article a {
-    color: #6f1f8f;
-  }
-
-  article section + section {
-    margin-top: 34px;
-  }
-
-  h2 {
-    margin: 0 0 12px;
-    font-size: 28px;
-    line-height: 1.2;
-    color: #201824;
-  }
-
-  p {
-    margin: 0;
-  }
-
-  p + p {
-    margin-top: 18px;
-  }
-
-  h3 {
-    margin: 26px 0 8px;
-    font-size: 19px;
-    line-height: 1.3;
-    color: #201824;
-  }
-
-  pre {
-    margin: 18px 0;
-    padding: 16px 18px;
-    overflow-x: auto;
-    font-size: 14px;
-    line-height: 1.7;
-    background: rgba(42, 24, 51, 0.05);
-  }
-
-  dl {
-    margin: 0 0 18px;
-  }
-
-  dt {
-    margin-top: 14px;
-    font-weight: 700;
-    color: #201824;
-  }
-
-  dd {
-    margin: 0;
-  }
-
-  .closing-note {
-    margin-top: 42px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(42, 24, 51, 0.1);
-    font-size: 16px;
-    color: #5a4f60;
-  }
-
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px;
-    margin: 0 0 34px;
-  }
-
-  .shots img {
+  .logo {
     display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid rgba(42, 24, 51, 0.1);
-    box-sizing: border-box;
-  }
-
-  .shots figcaption {
-    grid-column: 1 / -1;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #5a4f60;
-  }
-
-  .diagram {
-    margin: 24px 0;
-  }
-
-  .diagram-scroll {
-    overflow-x: auto;
-  }
-
-  .diagram img {
-    display: block;
-    width: 100%;
-    /* Below this width the 8px labels stop being readable, so the figure scrolls instead. */
-    min-width: 560px;
-    height: auto;
-  }
-
-  .diagram figcaption {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #5a4f60;
+    width: 44px;
+    height: 44px;
   }
 
   .demo-frame {
     position: relative;
-    max-width: 540px;
-    margin: 24px auto 0;
+    /* The poster fits the first screen; the open board may grow to its readable size. */
+    width: min(100%, 540px, calc((100svh - 330px) * 0.5625));
+    min-width: min(100%, 300px);
     overflow: hidden;
-    border: 1px solid rgba(42, 24, 51, 0.1);
+    border: 1px solid rgba(38, 40, 43, 0.12);
+    box-shadow: 0 18px 40px -24px rgba(38, 40, 43, 0.35);
+  }
+
+  .demo-frame.open {
+    width: min(100%, 540px);
   }
 
   .demo-frame.phone {
-    max-width: 390px;
+    width: min(100%, 390px);
   }
 
   .demo-frame img {
@@ -330,7 +101,10 @@
     inset: 0;
     display: grid;
     place-items: center;
-    background: rgba(32, 24, 36, 0.35);
+  }
+
+  .demo-cover button {
+    box-shadow: 0 10px 24px -10px rgba(38, 40, 43, 0.55);
   }
 
   .demo button {
@@ -345,11 +119,11 @@
     color: #ffffff;
     background: #6f1f8f;
     cursor: pointer;
+    transition: background-color 200ms ease-out;
   }
 
-  .demo button:focus-visible {
-    outline: 3px solid #201824;
-    outline-offset: 2px;
+  .demo button:hover {
+    background: #5a1874;
   }
 
   .demo .demo-views button[aria-pressed='false'] {
@@ -358,108 +132,115 @@
     box-shadow: inset 0 0 0 2px #6f1f8f;
   }
 
+  .demo .demo-views button[aria-pressed='false']:hover {
+    background: rgba(111, 31, 143, 0.08);
+  }
+
   .demo-views,
   .demo-actions {
     display: flex;
     justify-content: center;
     gap: 12px;
-    margin-top: 16px;
   }
 
+  /* Below 760px the view picker is gone, so the logo shrinks to let the product rise. */
   @media (max-width: 760px) {
-    .page {
-      /* Clears the 42px fixed nav bar. */
-      padding-top: 70px;
+    .demo {
+      gap: 12px;
     }
 
-    article {
-      font-size: 17px;
-      line-height: 1.85;
+    .logo {
+      width: 32px;
+      height: 32px;
     }
+  }
+
+  .demo-note {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    color: #55575c;
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(42, 24, 51, 0.1);
+    box-sizing: border-box;
+  }
+
+  .shots figcaption {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .diagram-scroll {
+    overflow-x: auto;
+  }
+
+  .diagram img {
+    display: block;
+    width: 100%;
+    /* Below this width the 8px labels stop being readable, so the figure scrolls instead. */
+    min-width: 560px;
+    height: auto;
+  }
+
+  dl {
+    margin: 0 0 20px;
+  }
+
+  dt {
+    margin-top: 16px;
+    font-weight: 700;
+    color: #201824;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .closing-note {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(42, 24, 51, 0.12);
+    font-size: 16px;
+    color: #5a4f60;
   }
 </style>
 
 <svelte:window bind:innerWidth={pageWidth} />
 
-<div class="page">
-  <a use:link href="/" class="back-link">← Back to 12 Triangles</a>
-
-  <header class="header">
-    <div class="eyebrow">Case study / November 2026</div>
-    <h1>Daylight Board</h1>
-    <div class="standfirst">
-      A family board for the kitchen wall, built on the calendar and lists a
-      family already owns.
-    </div>
-    <div class="meta">
-      <span>Svelte</span>
-      <span>Firebase</span>
-      <span>Android</span>
-      <span>FreeKiosk</span>
-      <span>Personal Build</span>
-      <span>Open Source</span>
-    </div>
-    <p class="source-link">
-      The source is on GitHub:
-      <a href={REPO}>12-Triangles/Daylight</a>
-    </p>
-  </header>
-
-  <nav class="toc" aria-label="Contents">
-    <div class="eyebrow">Contents</div>
-    <ol>
-      {#each toc as item (item.id)}
-        <li>
-          <a href="#{item.id}" onclick={(event) => jumpTo(event, item.id)}>{item.label}</a>
-          {#if item.children}
-            <ol>
-              {#each item.children as child (child.id)}
-                <li><a href="#{child.id}" onclick={(event) => jumpTo(event, child.id)}>{child.label}</a></li>
-              {/each}
-            </ol>
-          {/if}
-        </li>
-      {/each}
-    </ol>
-  </nav>
-
-  <article>
-    <figure class="shots">
-      <img
-        src="/assets/daylight-home.png"
-        width="720"
-        height="1280"
-        alt="Daylight home screen: a seven-day calendar above a chore list and a grocery list" />
-      <img
-        src="/assets/daylight-chores.png"
-        width="720"
-        height="1280"
-        alt="Daylight chores screen: two children's chores and star totals above a weekly progress grid" />
-      <figcaption>
-        Home and Chores during development. The family and everything on their
-        schedule are sample data.
-      </figcaption>
-    </figure>
-
-    <section class="demo">
-      <h2 id="try-it" tabindex="-1">Try it</h2>
-      <p>
-        This is the real app with a sample family. It runs only in your browser,
-        connects to nothing, and forgets everything when you reset or leave.
+<CaseStudy
+  title="Daylight Board"
+  standfirst="A family board for the kitchen wall, built on the calendar and lists a family already owns."
+  back={{ href: '/', label: 'Back to 12 Triangles' }}
+  {facts}
+  plate="#fbf7ee">
+  {#snippet media()}
+    <div class="demo">
+      <!-- The Daylight brand guide forbids shadows on the logo. -->
+      <div class="demo-top">
+        <img class="logo" src="/assets/daylight.svg" width="44" height="44" alt="Daylight" />
         {#if wide}
-          Adult areas on the wall board ask for a PIN; any four digits open them
-          here. Switch to Phone to see what adults use; each view starts fresh.
+          <div class="demo-views" role="group" aria-label="Demo view">
+            {#each [['board', 'Wall board'], ['phone', 'Phone']] as [id, label] (id)}
+              <button type="button" aria-pressed={view === id} onclick={() => (view = id)}>{label}</button>
+            {/each}
+          </div>
         {/if}
-      </p>
-      {#if wide}
-        <div class="demo-views" role="group" aria-label="Demo view">
-          {#each [['board', 'Wall board'], ['phone', 'Phone']] as [id, label] (id)}
-            <button type="button" aria-pressed={view === id} onclick={() => (view = id)}>{label}</button>
-          {/each}
-        </div>
-      {/if}
+      </div>
       <div
-        class={['demo-frame', { phone: phone && wide }]}
+        class={['demo-frame', { phone: phone && wide, open: demoOpen }]}
         bind:clientWidth={demoWidth}
         style:height={phone && (demoOpen || wide)
           ? `${phoneHeight}px`
@@ -482,7 +263,7 @@
           {/key}
         {:else}
           {#if !(phone && wide)}
-            <img src="/assets/daylight-home.png" width="720" height="1280" alt="" />
+            <img src="/assets/daylight-home.png" width="720" height="1280" alt="Daylight home screen: a seven-day calendar above a chore list and a grocery list" />
           {/if}
           <div class="demo-cover">
             <button type="button" bind:this={startButton} onclick={() => (demoOpen = true)}>
@@ -497,7 +278,16 @@
           <button type="button" onclick={closeDemo}>Close demo</button>
         </div>
       {/if}
-    </section>
+      <p class="demo-note">
+        This is the real app with a sample family. It runs only in your browser,
+        connects to nothing, and forgets everything when you reset or leave.
+        {#if wide}
+          Adult areas on the wall board ask for a PIN; any four digits open them
+          here. Switch to Phone to see what adults use; each view starts fresh.
+        {/if}
+      </p>
+    </div>
+  {/snippet}
 
     <section>
       <h2 id="photo-frame" tabindex="-1">Turning a photo frame into the board</h2>
@@ -565,6 +355,22 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
 
     <section>
       <h2 id="the-wall" tabindex="-1">What the wall is for</h2>
+      <figure class="shots wide">
+        <img
+          src="/assets/daylight-home.png"
+          width="720"
+          height="1280"
+          alt="Daylight home screen: a seven-day calendar above a chore list and a grocery list" />
+        <img
+          src="/assets/daylight-chores.png"
+          width="720"
+          height="1280"
+          alt="Daylight chores screen: two children's chores and star totals above a weekly progress grid" />
+        <figcaption>
+          Home and Chores during development. The family and everything on their
+          schedule are sample data.
+        </figcaption>
+      </figure>
       <p>
         Walking past, you can read what is happening today, who needs to be where, and what
         is left on the grocery list. Kids tick off chores and collect stars
@@ -646,7 +452,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         keeps a working copy for the board. Google credentials stay on the
         server, so the device on the wall never holds them.
       </p>
-      <figure class="diagram">
+      <figure class="diagram wide">
         <div class="diagram-scroll">
           <img
             src="/assets/daylight-architecture.svg"
@@ -829,5 +635,4 @@ npm run test:emulators</code></pre>
     <div class="closing-note">
       Daylight is a personal build by 12 Triangles.
     </div>
-  </article>
-</div>
+</CaseStudy>
