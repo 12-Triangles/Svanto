@@ -15,9 +15,18 @@
   let demoWidth = $state(0)
   let pageWidth = $state(0)
   let startButton = $state()
-  // Below the page's own breakpoint the demo draws the phone app instead of the wall board.
-  const phone = $derived(pageWidth <= 760)
+  let view = $state('board')
+  // Below the page's own breakpoint the board is too small to read, so the phone app is the only view.
+  const wide = $derived(pageWidth > 760)
+  const phone = $derived(!wide || view === 'phone')
+  const phoneHeight = $derived(wide ? 780 : 640)
   const scale = $derived(demoWidth / BOARD_WIDTH)
+
+  function focusDemo(event) {
+    // Switching views keeps focus on the picker.
+    if (document.activeElement?.closest('.demo-views')) return
+    event.currentTarget.focus({ preventScroll: true })
+  }
 
   async function closeDemo() {
     demoOpen = false
@@ -188,6 +197,10 @@
     border: 1px solid rgba(42, 24, 51, 0.1);
   }
 
+  .demo-frame.phone {
+    max-width: 390px;
+  }
+
   .demo-frame img {
     display: block;
     width: 100%;
@@ -227,6 +240,13 @@
     outline-offset: 2px;
   }
 
+  .demo .demo-views button[aria-pressed='false'] {
+    color: #6f1f8f;
+    background: transparent;
+    box-shadow: inset 0 0 0 2px #6f1f8f;
+  }
+
+  .demo-views,
   .demo-actions {
     display: flex;
     justify-content: center;
@@ -291,28 +311,44 @@
       <p>
         This is the real app with a sample family. It runs only in your browser,
         connects to nothing, and forgets everything when you reset or leave.
-        Adult areas ask for a PIN; any four digits open them here.
+        {#if wide}
+          Adult areas on the wall board ask for a PIN; any four digits open them
+          here. Switch to Phone to see what adults use; each view starts fresh.
+        {/if}
       </p>
+      {#if wide}
+        <div class="demo-views" role="group" aria-label="Demo view">
+          {#each [['board', 'Wall board'], ['phone', 'Phone']] as [id, label] (id)}
+            <button type="button" aria-pressed={view === id} onclick={() => (view = id)}>{label}</button>
+          {/each}
+        </div>
+      {/if}
       <div
-        class="demo-frame"
+        class={['demo-frame', { phone: phone && wide }]}
         bind:clientWidth={demoWidth}
-        style:height={demoOpen ? (phone ? '640px' : `${BOARD_HEIGHT * scale}px`) : null}>
+        style:height={phone && (demoOpen || wide)
+          ? `${phoneHeight}px`
+          : demoOpen
+            ? `${BOARD_HEIGHT * scale}px`
+            : null}>
         {#if demoOpen}
-          {#key demoRun}
+          {#key `${demoRun}-${phone}`}
             <!-- No allow-same-origin: the demo gets an opaque origin, apart from this site. Its forms
                  are handled in script; the CSP in firebase.json stops any real submission. -->
             <iframe
               src="/daylight-demo/index.html"
-              title="Daylight live demo"
+              title={phone ? 'Daylight phone demo' : 'Daylight wall board demo'}
               sandbox="allow-scripts allow-forms"
               referrerpolicy="no-referrer"
               width={phone ? demoWidth : BOARD_WIDTH}
-              height={phone ? 640 : BOARD_HEIGHT}
+              height={phone ? phoneHeight : BOARD_HEIGHT}
               style:transform={phone ? null : `scale(${scale})`}
-              onload={(event) => event.currentTarget.focus({ preventScroll: true })}></iframe>
+              onload={focusDemo}></iframe>
           {/key}
         {:else}
-          <img src="/assets/daylight-home.png" width="720" height="1280" alt="" />
+          {#if !(phone && wide)}
+            <img src="/assets/daylight-home.png" width="720" height="1280" alt="" />
+          {/if}
           <div class="demo-cover">
             <button type="button" bind:this={startButton} onclick={() => (demoOpen = true)}>
               Try the live demo
