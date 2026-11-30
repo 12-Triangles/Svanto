@@ -127,7 +127,7 @@
       heroTitle: 'Daylight Board',
       heroSubtitle: 'The whole week, readable from the doorway',
       heroTint: 'linear-gradient(135deg, #fbf7ee, #fbf7ee)',
-      heroImage: '/assets/daylightBackground.svg'
+      heroImage: '/assets/daylightBackground.png'
     }
   ].filter((project) => !project.hidden)
 
