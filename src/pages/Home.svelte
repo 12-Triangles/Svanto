@@ -117,7 +117,7 @@
       title: 'Daylight Board',
       href: '/daylight',
       internal: true,
-      label: 'Project',
+      label: 'Case study',
       description:
         'A family board for the kitchen wall, built on the calendar and lists a family already owns',
       heroMode: 'image',
@@ -126,7 +126,8 @@
       flatLogo: true,
       heroTitle: 'Daylight Board',
       heroSubtitle: 'The whole week, readable from the doorway',
-      heroTint: 'linear-gradient(135deg, #fbf7ee, #fbf7ee)'
+      heroTint: 'linear-gradient(135deg, #fbf7ee, #fbf7ee)',
+      heroImage: '/assets/daylightBackground.svg'
     }
   ].filter((project) => !project.hidden)
 
