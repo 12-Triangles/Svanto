@@ -1,11 +1,13 @@
 @font-face {
   font-family: 'Inter';
   font-weight: 700;
-  src: url('/assets/Inter-Bold.ttf') format('ttf');
+  font-display: swap;
+  src: url('/assets/Inter-Bold.ttf') format('truetype');
 }
 
 @font-face {
   font-family: 'Inter';
   font-weight: 400;
-  src: url('/assets/Inter-Regular.ttf') format('ttf');
+  font-display: swap;
+  src: url('/assets/Inter-Regular.ttf') format('truetype');
 }
