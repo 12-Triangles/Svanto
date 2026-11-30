@@ -1,5 +1,5 @@
 <svelte:head>
-  <title>Daylight Board — 12 Triangles</title>
+  <title>Daylight — 12 Triangles</title>
 </svelte:head>
 
 <script>
@@ -273,18 +273,16 @@
   <a use:link href="/" class="back-link">← Back to 12 Triangles</a>
 
   <header class="header">
-    <div class="eyebrow">Case study / November 2026</div>
-    <h1>Daylight Board</h1>
+    <div class="eyebrow">Case Study</div>
+    <h1>Daylight</h1>
     <div class="standfirst">
-      A family board for the kitchen wall, built on the calendar and lists a
-      family already owns.
+      The smart touchscreen wall calendar that brings your family’s schedule, chores, meal plans, and more together in one place.
     </div>
     <div class="meta">
       <span>Svelte</span>
       <span>Firebase</span>
       <span>Android</span>
-      <span>FreeKiosk</span>
-      <span>Personal Build</span>
+      <span>Case Study</span>
     </div>
   </header>
 

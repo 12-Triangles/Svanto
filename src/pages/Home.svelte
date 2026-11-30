@@ -114,17 +114,17 @@
     },
     {
       id: 'daylight',
-      title: 'Daylight Board',
+      title: 'Daylight',
       href: '/daylight',
       internal: true,
       label: 'Case study',
       description:
-        'A family board for the kitchen wall, built on the calendar and lists a family already owns',
+        'A smart touchscreen wall calendar for your family’s schedule, chores, meals, and more',
       heroMode: 'image',
       logo: '/assets/daylight.svg',
       // The Daylight brand guide forbids shadows on the logo.
       flatLogo: true,
-      heroTitle: 'Daylight Board',
+      heroTitle: 'Daylight',
       heroSubtitle: 'The whole week, readable from the doorway',
       heroTint: 'linear-gradient(135deg, #fbf7ee, #fbf7ee)',
       heroImage: '/assets/daylightBackground.svg'
