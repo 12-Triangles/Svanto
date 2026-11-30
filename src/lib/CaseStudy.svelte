@@ -16,8 +16,9 @@
   /**
    * Shared case study layout: product plate and facts up top, contents rail beside the article.
    * facts: [{ label, value, href? }]. plate: the product's own brand ground behind `media`.
+   * logo: image path for a square mark, shown with the title.
    */
-  let { title, standfirst, back, facts = [], plate = '#ffffff', media, children } = $props()
+  let { title, logo, standfirst, back, facts = [], plate = '#ffffff', media, children } = $props()
 
   let article = $state()
   let headings = $state([])
@@ -85,9 +86,12 @@
 <div class="case" style:--plate={plate}>
   <a use:link href={back.href} class="back-link"><svg class="arrow" viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><path d="M13 5H1.5M5.5 1 1.5 5l4 4" fill="none" stroke="currentColor" stroke-width="2" /></svg>{back.label}</a>
 
-  <header class={['cover', { split: media }]}>
+  <header class={['cover', { split: media, 'has-logo': logo }]}>
     <div class="intro">
-      <h1>{title}</h1>
+      <div class="title">
+        {#if logo}<img src={logo} alt="" />{/if}
+        <h1>{title}</h1>
+      </div>
       <p class="standfirst">{standfirst}</p>
     </div>
 
@@ -217,9 +221,30 @@
     grid-area: facts;
   }
 
-  h1 {
-    margin: 0 0 20px;
+  /* Room for the mark beside the title. */
+  .cover.has-logo:not(.split) {
+    max-width: 820px;
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 0.15em;
+    margin-bottom: 20px;
     font-size: clamp(44px, 6vw, 80px);
+  }
+
+  .title img {
+    flex: none;
+    width: 0.95em;
+    height: 0.95em;
+    /* Daylight's mark has 14% clear space on its left; this lines its stem up with the text. */
+    margin-left: -0.13em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1em;
     line-height: 0.95;
     letter-spacing: -0.02em;
     color: var(--ink);
@@ -431,6 +456,17 @@
       grid-template-areas: 'intro' 'plate' 'facts';
       grid-template-rows: auto;
       row-gap: 28px;
+    }
+
+    .title {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .title img {
+      width: 52px;
+      height: 52px;
+      margin-left: -7px;
     }
 
     .cover {

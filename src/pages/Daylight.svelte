@@ -27,12 +27,6 @@
     event.currentTarget.focus({ preventScroll: true })
   }
 
-  async function openDemo(event) {
-    demoOpen = true
-    await tick()
-    jumpTo(event, 'demo')
-  }
-
   async function closeDemo() {
     demoOpen = false
     await tick()
@@ -42,7 +36,6 @@
   const REPO = 'https://github.com/12-Triangles/Daylight'
   const facts = [
     { label: 'Published', value: 'November 2026' },
-    { label: 'Built', value: 'November 13–26, 2026' },
     { label: 'Stack', value: 'Svelte, Firebase, Android, FreeKiosk' },
     { label: 'Scope', value: 'Personal build, open source' },
     { label: 'Source', value: '12-Triangles/Daylight', href: REPO },
@@ -57,24 +50,11 @@
     gap: 18px;
   }
 
-  .logo {
-    display: block;
-    width: 44px;
-    height: 44px;
-  }
-
-  .poster,
   .demo-frame {
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(38, 40, 43, 0.12);
     box-shadow: 0 18px 40px -24px rgba(38, 40, 43, 0.35);
-  }
-
-  /* The poster fits the first screen. */
-  .poster {
-    width: min(100%, 540px, calc((100svh - 330px) * 0.5625));
-    min-width: min(100%, 300px);
   }
 
   .demo-panes {
@@ -87,12 +67,6 @@
   .demo-frame {
     flex: none;
     background: #fbf7ee;
-  }
-
-  .poster img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 
   .demo-frame iframe {
@@ -137,15 +111,9 @@
     gap: 12px;
   }
 
-  /* On small screens the logo shrinks to let the product rise. */
   @media (max-width: 760px) {
     .demo {
       gap: 12px;
-    }
-
-    .logo {
-      width: 32px;
-      height: 32px;
     }
   }
 
@@ -203,34 +171,41 @@
     margin: 0;
   }
 
-  .closing-note {
-    margin-top: 56px;
-    padding-top: 24px;
+  /* Matches the facts list in CaseStudy's cover. */
+  .facts {
+    margin: 56px 0 0;
     border-top: 1px solid rgba(42, 24, 51, 0.12);
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(42, 24, 51, 0.12);
+  }
+
+  .facts dt {
+    margin: 0;
+    padding-top: 3px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6a5d70;
+  }
+
+  .facts dd {
     font-size: 16px;
-    color: #5a4f60;
+    line-height: 1.5;
+    color: #201824;
   }
 </style>
 
 <CaseStudy
   title="Daylight Board"
+  logo="/assets/daylight.svg"
   standfirst="A family board for the kitchen wall, built on the calendar and lists a family already owns."
-  back={{ href: '/', label: 'Back to 12 Triangles' }}
-  {facts}
-  plate="#fbf7ee">
-  {#snippet media()}
-    <div class="demo">
-      <!-- The Daylight brand guide forbids shadows on the logo. -->
-      <img class="logo" src="/assets/daylight.svg" width="44" height="44" alt="Daylight" />
-      <div class="poster">
-        <img src="/assets/daylight-home.png" width="720" height="1280" alt="Daylight home screen: a seven-day calendar above a chore list and a grocery list" />
-        <div class="demo-cover">
-          <button type="button" onclick={openDemo}>Try the live demo</button>
-        </div>
-      </div>
-    </div>
-  {/snippet}
-
+  back={{ href: '/', label: 'Back to 12 Triangles' }}>
     <section>
       <h2 id="how-we-built-it" tabindex="-1">Inspiration and how it was built</h2>
       <p>
@@ -239,14 +214,12 @@
         calendar frame, and by the shared Gmail account our family already
         runs. We listed every Skylight feature and mapped each one to a Google
         service the family already had: events to Google Calendar, lists to
-        Google Tasks, chores and stars to Google Sheets. That list became 40
+        Google Tasks, chores and stars to Google Sheets. That list became 40+
         tasks for agents and 10 for people.
       </p>
       <p>
-        Those tasks were built with Claude Code, each
-        piece of work in its own branch. More than 300 commits and 80 pull
-        requests landed between November 13 and 26, 2026. A person approved the
-        mocks and checked builds on the panel. The first version of the app was
+        Those tasks were built with Claude Code, each piece of work in its own
+        branch. A person approved the mocks and checked builds on the panel. The first version of the app was
         Angular; a later port to Svelte 5 and Vite kept the screens and the
         Chrome 111 requirement.
       </p>
@@ -314,11 +287,9 @@ adb shell settings put system accelerometer_rotation 0</code></pre>
 
       <h3 id="freekiosk" tabindex="-1">2. FreeKiosk</h3>
       <p>
-        The plan called for Fully Kiosk, but the features we needed require a
-        paid license. FreeKiosk is open source and works without Google Play
-        Services, which the frame doesn't have. Fully Kiosk had already claimed
-        Device Owner, a role only one app can hold, so it had to be cleared
-        before FreeKiosk could take over. We backed up the device policy files
+        FreeKiosk is an open source kiosk app that works without Google Play
+        Services, which the frame doesn't have. It keeps the board on screen
+        and everything else out of reach. We backed up the device policy files
         first and checked the FreeKiosk download against its published
         checksum.
       </p>
@@ -360,6 +331,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         <dd>
           Shaped the design brief, documented the design system from the
           finished mocks, and ran the finish review on each screen.
+          From <a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a>.
         </dd>
         <dt>Logo Design</dt>
         <dd>
@@ -370,26 +342,26 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         <dd>
           Questioned a batch of feature requests until they became
           implementation plans an agent could pick up.
+          From <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>.
         </dd>
         <dt>Improve Codebase Architecture and Codebase Design</dt>
         <dd>
           Found seven places to simplify. One result is a single module for the
           chore rules that four screens had each been handling.
+          Both are from
+          <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>.
         </dd>
         <dt>Ponytail Audit</dt>
         <dd>
           Reviewed the whole repository and led to fixes for blank spreadsheet
           cells and taps on list items that were still being saved.
+          From <a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a>.
         </dd>
         <dt>Diagram Design</dt>
         <dd>
           Drew the architecture diagram of devices, Firebase, and the family's
           Google account.
-        </dd>
-        <dt>Dataviz</dt>
-        <dd>
-          Guided the project timeline, built from the commits and our
-          conversations.
+          From <a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a>.
         </dd>
       </dl>
       <p>
@@ -416,17 +388,28 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         not taken on the panel itself.
       </p>
       <p>
+        Just before that work, an Atomic Design refactor rebuilt the interface
+        from small shared parts: atoms, molecules, organisms, templates, and
+        pages. It cut component overhead for the people and agents editing it.
+        Repeated rows, chips, cards, and sheets became shared components, and
+        global CSS fell from 3,949 lines to 498 as styles moved into the
+        components that use them. Components below the page level take data
+        through props, and lint rules keep Firestore listeners out of them. The
+        refactor was meant to change nothing on screen, so the timings above
+        belong to the work that followed.
+      </p>
+      <p>
         Motion follows the spring timings of Fluid Functionalism, ported to
-        what Chrome 111 can run, and respects reduced motion. Reminders go to
-        phones, because the panel cannot receive web push. If the network
-        drops, the board shows its saved copy and queues supported changes
+        what Chrome 111 can run, and respects reduced motion. Reminders are
+        built for phones, because the panel cannot receive web push, but push
+        is not switched on yet. If the network drops, the board shows its saved copy and queues supported changes
         until it reconnects.
       </p>
     </section>
 
-    <section>
+    <section class="wide">
       <h2 id="architecture" tabindex="-1">Architecture</h2>
-      <h3 id="owned-by-the-family" tabindex="-1">Owned by the family</h3>
+      <h3 id="shared-by-the-family" tabindex="-1">Shared by the family</h3>
       <p>
         Events live in Google Calendar, lists in Google Tasks, and chores and
         stars in a Google Sheet, all in the family's own account. Firebase
@@ -438,24 +421,34 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
           <img
             src="/assets/daylight-architecture.svg"
             width="720"
-            height="728"
+            height="908"
             loading="lazy"
-            alt="Architecture: the family Google account holds Calendar, Sheets, Tasks, Gmail and Drive, which the KIDA assistant edits directly. In Firebase, sync jobs read Google every two to five minutes and mirror it into Firestore; device writes trigger write-back to Google; a notify function pushes reminders to phones. The wall board and the phone app stay in live sync with Firestore." />
+            alt="Architecture: KIDA reads public school and team calendars, works on the family Google account directly, and never uses Firestore. In Firebase, sync jobs read Google every two to five minutes into Firestore, write-back functions send device changes to Google, and an hourly job adds weather from Open-Meteo. Notify sends alert email; its push to phones is built but off. The wall board and phone app stay in live sync with Firestore and call functions for unlocking and pairing. Phone photos go to Cloud Storage, through TinyPNG, and on to the board." />
         </div>
         <figcaption>
           Google holds the family's data; Firebase keeps the working copy the
-          wall and phones read.
+          wall and phones read. Phone push is built but not switched on.
         </figcaption>
       </figure>
       <p>
+        For family data, the board and phones use only Firestore. Its rules deny
+        everything that is not explicitly allowed. Because the synced data is
+        rebuilt from Google, the family can still read it in the stock Google
+        apps if Firebase goes away. An hourly job adds the forecast from
+        Open-Meteo for home and for event locations.
+      </p>
+      <p>
         An adult pairs the wall from a phone, which gives it a limited identity
         of its own. Settings and other adult actions on the wall sit behind a
-        PIN. Adults sign in on their phones, where they can also upload photos
-        for the screensaver.
+        PIN, checked by a function so its hash never reaches the board. Adults
+        sign in on their phones with Google, against an approved list.
       </p>
       <p>
         An AI assistant called KIDA helps keep things current, such as turning
-        a school message into a calendar event. Its instructions are to propose
+        a school message into a calendar event. It runs in the cloud with its own
+        access to the family's Google account and never touches Firestore, so
+        its changes reach the board through the same sync as any other Google
+        edit. Its instructions are to propose
         changes to anything a person created and leave the decision to an adult.
       </p>
 
@@ -484,6 +477,35 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         They start from an empty database, and that caught a bug the earlier
         tests had missed: sync was dropping an ID the screens depended on, and
         the old sample data had always included it.
+      </p>
+
+      <h3 id="photo-path" tabindex="-1">The photo path</h3>
+      <p>
+        Screensaver photos are optional, and they are the only thing that uses
+        TinyPNG. An adult's phone uploads the original to Cloud Storage, then
+        calls a function that checks the adult, the upload, and the 200-photo
+        limit before spending any TinyPNG quota.
+      </p>
+      <figure class="diagram wide">
+        <div class="diagram-scroll">
+          <img
+            src="/assets/daylight-photo-path.svg"
+            width="720"
+            height="540"
+            loading="lazy"
+            alt="Photo path: the phone picks a photo, uploads it to Storage, and calls the add photo function. When deployed, TinyPNG fits it to 1440 by 2560 as a JPEG; if that fails, nothing is stored and the phone shows why. A local emulator without an API key skips TinyPNG. The photo is saved to Cloud Storage, added to the photo list in Firestore, and loaded by the board's screensaver. The function then tries to delete the original upload." />
+        </div>
+        <figcaption>
+          A deployed board always optimizes photos; only the local emulator can
+          skip it.
+        </figcaption>
+      </figure>
+      <p>
+        TinyPNG fits each photo to the panel and returns a JPEG, never scaled
+        up. The function saves it, adds its address to a list in Firestore, and
+        the board picks it up from there. If TinyPNG fails, nothing is stored
+        and the phone shows why. Either way, the function then tries to delete the
+        original.
       </p>
     </section>
 
@@ -639,7 +661,14 @@ npm run test:emulators</code></pre>
       </p>
     </section>
 
-    <div class="closing-note">
-      Daylight is a personal build by 12 Triangles.
-    </div>
+    <dl class="facts">
+      {#each facts as fact (fact.label)}
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>
+            {#if fact.href}<a href={fact.href}>{fact.value}</a>{:else}{fact.value}{/if}
+          </dd>
+        </div>
+      {/each}
+    </dl>
 </CaseStudy>

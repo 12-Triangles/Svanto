@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">The photo path</title>
+<desc id="d">A phone photo is uploaded, checked, optimized by TinyPNG, saved, listed in Firestore, and shown on the board. The local emulator can skip TinyPNG.</desc>
+<defs><marker id="plain" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#5a4f60"/></marker><marker id="accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#6f1f8f"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4eaec"/>
+<path d="M224,76 H266" fill="none" stroke="#6f1f8f" stroke-width="1.2" marker-end="url(#accent)"/>
+<path d="M452,76 H494" fill="none" stroke="#6f1f8f" stroke-width="1.2" marker-end="url(#accent)"/>
+<path d="M588,112 V150" fill="none" stroke="#6f1f8f" stroke-width="1.2" marker-end="url(#accent)"/>
+<path d="M508,192 H454" fill="none" stroke="#6f1f8f" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#accent)"/>
+<text x="481" y="184" fill="#6f1f8f" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">deployed</text>
+<path d="M588,232 V278" fill="none" stroke="#5a4f60" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#plain)"/>
+<text x="596" y="258" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">local, no key</text>
+<path d="M268,192 H226" fill="none" stroke="#5a4f60" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#plain)"/>
+<text x="247" y="184" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">fails</text>
+<path d="M360,228 V278" fill="none" stroke="#6f1f8f" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#accent)"/>
+<text x="368" y="258" fill="#6f1f8f" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">JPEG</text>
+<path d="M496,316 H454" fill="none" stroke="#5a4f60" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#plain)"/>
+<path d="M268,316 H226" fill="none" stroke="#6f1f8f" stroke-width="1.2" marker-end="url(#accent)"/>
+<path d="M132,352 V398" fill="none" stroke="#6f1f8f" stroke-width="1.2" marker-end="url(#accent)"/>
+<rect x="40" y="40" width="184" height="72" rx="6" fill="#f4eaec"/>
+<rect x="40" y="40" width="184" height="72" rx="6" fill="#8b7a91" fill-opacity="0.12" stroke="#8b7a91"/>
+<text x="132.0" y="67.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">1 · Phone picks a photo</text>
+<text x="132.0" y="82.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">JPEG, PNG and WebP as is</text>
+<text x="132.0" y="95.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">others re-encoded</text>
+<rect x="268" y="40" width="184" height="72" rx="6" fill="#f4eaec"/>
+<rect x="268" y="40" width="184" height="72" rx="6" fill="#201824" fill-opacity="0.05" stroke="#5a4f60"/>
+<text x="360.0" y="67.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">2 · Storage upload</text>
+<text x="360.0" y="82.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">adult only, under 20 MB</text>
+<text x="360.0" y="95.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">one photo at a time</text>
+<rect x="496" y="40" width="184" height="72" rx="6" fill="#f4eaec"/>
+<rect x="496" y="40" width="184" height="72" rx="6" fill="#ffffff" fill-opacity="1" stroke="#201824"/>
+<text x="588.0" y="67.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">3 · Add photo</text>
+<text x="588.0" y="82.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">adult and own upload</text>
+<text x="588.0" y="95.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fewer than 200 photos</text>
+<polygon points="508,192 588,152 668,192 588,232" fill="#ffffff" stroke="#201824"/>
+<text x="588" y="189" fill="#201824" font-size="10" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">Local emulator,</text>
+<text x="588" y="202" fill="#201824" font-size="10" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">no API key?</text>
+<rect x="40" y="156" width="184" height="72" rx="6" fill="#f4eaec"/>
+<rect x="40" y="156" width="184" height="72" rx="6" fill="#8b7a91" fill-opacity="0.12" stroke="#8b7a91"/>
+<text x="132.0" y="190.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">Nothing is stored</text>
+<text x="132.0" y="205.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">the phone shows why</text>
+<rect x="268" y="156" width="184" height="72" rx="6" fill="#f4eaec"/>
+<rect x="268" y="156" width="184" height="72" rx="6" fill="#6f1f8f" fill-opacity="0.04" stroke="#6f1f8f" stroke-dasharray="4,3"/>
+<text x="360.0" y="183.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">4 · TinyPNG</text>
+<text x="360.0" y="198.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fits 1440 × 2560, JPEG</text>
+<text x="360.0" y="211.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">never scaled up</text>
+<rect x="40" y="280" width="184" height="72" rx="6" fill="#f4eaec"/>
+<rect x="40" y="280" width="184" height="72" rx="6" fill="#6f1f8f" fill-opacity="0.08" stroke="#6f1f8f"/>
+<text x="132.0" y="307.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">6 · Photo list</text>
+<text x="132.0" y="322.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">in Firestore, newest first</text>
+<text x="132.0" y="335.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">200 limit checked again</text>
+<rect x="268" y="280" width="184" height="72" rx="6" fill="#f4eaec"/>
+<rect x="268" y="280" width="184" height="72" rx="6" fill="#201824" fill-opacity="0.05" stroke="#5a4f60"/>
+<text x="360.0" y="307.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">5 · Save</text>
+<text x="360.0" y="322.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">in Cloud Storage</text>
+<text x="360.0" y="335.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">with a download token</text>
+<rect x="496" y="280" width="184" height="72" rx="6" fill="#f4eaec"/>
+<rect x="496" y="280" width="184" height="72" rx="6" fill="#ffffff" fill-opacity="1" stroke="#201824"/>
+<text x="588.0" y="314.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">Skip TinyPNG</text>
+<text x="588.0" y="329.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">photo kept as it is</text>
+<rect x="40" y="400" width="184" height="56" rx="6" fill="#f4eaec"/>
+<rect x="40" y="400" width="184" height="56" rx="6" fill="#6f1f8f" fill-opacity="0.08" stroke="#6f1f8f"/>
+<text x="132.0" y="426.0" fill="#201824" font-size="12" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle" font-weight="600">7 · Board screensaver</text>
+<text x="132.0" y="441.0" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">loads the photo by URL</text>
+<text x="268" y="424" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">Either way, the original upload is then deleted</text>
+<text x="268" y="438" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">(best effort).</text>
+<path d="M40,488 H680" stroke="#201824" stroke-opacity="0.1"/>
+<path d="M40,511 H66" fill="none" stroke="#6f1f8f" stroke-width="1.2" marker-end="url(#accent)"/>
+<text x="72" y="514" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="start">Photo path</text>
+<path d="M136,511 H162" fill="none" stroke="#6f1f8f" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#accent)"/>
+<text x="168" y="514" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="start">Through TinyPNG</text>
+<path d="M264,511 H290" fill="none" stroke="#5a4f60" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#plain)"/>
+<text x="296" y="514" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="start">Skipped or failed</text>
+</svg>
