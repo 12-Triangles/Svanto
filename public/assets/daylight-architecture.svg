@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 720 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="daylight-arch-title daylight-arch-desc">
+      <title id="daylight-arch-title">How Daylight is wired</title>
+      <desc id="daylight-arch-desc">The family's Google account holds Calendar, Sheets, Tasks, Gmail and Drive. The KIDA assistant edits those directly. In Firebase, scheduled sync jobs read Google every two to five minutes and mirror it into Firestore; device writes in Firestore trigger write-back functions that update Google; a notify function pushes reminders to phones. The wall board, running FreeKiosk on Chrome 111, and the adults' phone app both stay in live sync with Firestore.</desc>
+      <defs>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+        <marker id="dl-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#5a4f60"/></marker>
+        <marker id="dl-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#6f1f8f"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f4eaec"/>
+
+      <!-- Zones -->
+      <rect x="40" y="120" width="640" height="104" rx="8" fill="#201824" fill-opacity="0.02" stroke="#201824" stroke-opacity="0.10" stroke-width="0.8"/>
+      <rect x="52" y="124" width="124" height="12" rx="2" fill="#f4eaec"/>
+      <text x="114" y="133" fill="#201824" fill-opacity="0.45" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">FAMILY GOOGLE ACCOUNT</text>
+
+      <rect x="40" y="304" width="640" height="200" rx="8" fill="#201824" fill-opacity="0.02" stroke="#201824" stroke-opacity="0.10" stroke-width="0.8"/>
+      <rect x="52" y="308" width="60" height="12" rx="2" fill="#f4eaec"/>
+      <text x="82" y="317" fill="#201824" fill-opacity="0.45" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">FIREBASE</text>
+
+      <!-- Arrows (behind nodes) -->
+      <line x1="360" y1="88" x2="360" y2="118" stroke="#5a4f60" stroke-width="1.2" marker-end="url(#dl-arrow)"/>
+      <line x1="136" y1="336" x2="136" y2="226" stroke="#5a4f60" stroke-width="1.2" marker-end="url(#dl-arrow)"/>
+      <line x1="360" y1="336" x2="360" y2="226" stroke="#5a4f60" stroke-width="1.2" marker-end="url(#dl-arrow)"/>
+      <path d="M 136,392 V 444 Q 136,452 144,452 H 278" fill="none" stroke="#5a4f60" stroke-width="1.2" marker-end="url(#dl-arrow)"/>
+      <line x1="360" y1="424" x2="360" y2="394" stroke="#5a4f60" stroke-width="1.2" marker-end="url(#dl-arrow)"/>
+      <path d="M 344,482 V 524 Q 344,532 336,532 H 248 Q 240,532 240,540 V 582" fill="none" stroke="#6f1f8f" stroke-width="1.4" marker-start="url(#dl-arrow-accent)" marker-end="url(#dl-arrow-accent)"/>
+      <path d="M 376,482 V 524 Q 376,532 384,532 H 512 Q 520,532 520,540 V 582" fill="none" stroke="#5a4f60" stroke-width="1.2" marker-start="url(#dl-arrow)" marker-end="url(#dl-arrow)"/>
+      <line x1="584" y1="392" x2="584" y2="582" stroke="#5a4f60" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dl-arrow)"/>
+
+      <!-- Arrow labels -->
+      <rect x="368" y="97" width="80" height="12" rx="2" fill="#f4eaec"/>
+      <text x="372" y="106" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">edits directly</text>
+      <rect x="144" y="252" width="112" height="12" rx="2" fill="#f4eaec"/>
+      <text x="148" y="261" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">reads every 2–5 min</text>
+      <rect x="368" y="252" width="68" height="12" rx="2" fill="#f4eaec"/>
+      <text x="372" y="261" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">writes back</text>
+      <rect x="176" y="432" width="56" height="12" rx="2" fill="#f4eaec"/>
+      <text x="204" y="441" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">mirrors</text>
+      <rect x="368" y="402" width="80" height="12" rx="2" fill="#f4eaec"/>
+      <text x="372" y="411" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">device writes</text>
+      <rect x="260" y="512" width="64" height="12" rx="2" fill="#f4eaec"/>
+      <text x="292" y="521" fill="#6f1f8f" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">live sync</text>
+      <rect x="416" y="512" width="64" height="12" rx="2" fill="#f4eaec"/>
+      <text x="448" y="521" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">live sync</text>
+      <rect x="592" y="540" width="36" height="12" rx="2" fill="#f4eaec"/>
+      <text x="596" y="549" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">push</text>
+
+      <!-- Node: KIDA (outside) -->
+      <rect x="276" y="40" width="168" height="48" rx="6" fill="#f4eaec"/>
+      <rect x="276" y="40" width="168" height="48" rx="6" fill="#8b7a91" fill-opacity="0.12" stroke="#8b7a91" stroke-width="1"/>
+      <text x="360" y="60" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">KIDA assistant</text>
+      <text x="360" y="76" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">proposes changes</text>
+
+      <!-- Google stores -->
+      <rect x="56" y="152" width="128" height="56" rx="6" fill="#f4eaec"/>
+      <rect x="56" y="152" width="128" height="56" rx="6" fill="#201824" fill-opacity="0.05" stroke="#5a4f60" stroke-width="1"/>
+      <text x="120" y="176" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Calendar</text>
+      <text x="120" y="192" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">events · meals</text>
+
+      <rect x="216" y="152" width="128" height="56" rx="6" fill="#f4eaec"/>
+      <rect x="216" y="152" width="128" height="56" rx="6" fill="#201824" fill-opacity="0.05" stroke="#5a4f60" stroke-width="1"/>
+      <text x="280" y="176" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Sheets</text>
+      <text x="280" y="192" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">chores · stars</text>
+
+      <rect x="376" y="152" width="128" height="56" rx="6" fill="#f4eaec"/>
+      <rect x="376" y="152" width="128" height="56" rx="6" fill="#201824" fill-opacity="0.05" stroke="#5a4f60" stroke-width="1"/>
+      <text x="440" y="176" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Tasks</text>
+      <text x="440" y="192" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">grocery · to-dos</text>
+
+      <rect x="536" y="152" width="128" height="56" rx="6" fill="#f4eaec"/>
+      <rect x="536" y="152" width="128" height="56" rx="6" fill="#201824" fill-opacity="0.05" stroke="#5a4f60" stroke-width="1"/>
+      <text x="600" y="176" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Gmail · Drive</text>
+      <text x="600" y="192" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">imports · recipes</text>
+
+      <!-- Firebase functions -->
+      <rect x="56" y="336" width="160" height="56" rx="6" fill="#ffffff" stroke="#201824" stroke-width="1"/>
+      <text x="136" y="360" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Sync jobs</text>
+      <text x="136" y="376" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">scheduled</text>
+
+      <rect x="280" y="336" width="160" height="56" rx="6" fill="#ffffff" stroke="#201824" stroke-width="1"/>
+      <text x="360" y="360" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Write-back</text>
+      <text x="360" y="376" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">on device writes</text>
+
+      <rect x="504" y="336" width="160" height="56" rx="6" fill="#ffffff" stroke="#201824" stroke-width="1"/>
+      <text x="584" y="360" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Notify</text>
+      <text x="584" y="376" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">reminders</text>
+
+      <!-- Firestore (focal) -->
+      <rect x="280" y="424" width="160" height="56" rx="6" fill="#f4eaec"/>
+      <rect x="280" y="424" width="160" height="56" rx="6" fill="#6f1f8f" fill-opacity="0.08" stroke="#6f1f8f" stroke-width="1"/>
+      <text x="360" y="448" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Firestore</text>
+      <text x="360" y="464" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">working copy</text>
+
+      <!-- Wall board (focal) -->
+      <rect x="160" y="584" width="160" height="56" rx="6" fill="#f4eaec"/>
+      <rect x="160" y="584" width="160" height="56" rx="6" fill="#6f1f8f" fill-opacity="0.08" stroke="#6f1f8f" stroke-width="1"/>
+      <text x="240" y="608" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Wall board</text>
+      <text x="240" y="624" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FreeKiosk · Chrome 111</text>
+
+      <!-- Phone app (outside) -->
+      <rect x="440" y="584" width="160" height="56" rx="6" fill="#f4eaec"/>
+      <rect x="440" y="584" width="160" height="56" rx="6" fill="#8b7a91" fill-opacity="0.12" stroke="#8b7a91" stroke-width="1"/>
+      <text x="520" y="608" fill="#201824" font-size="12" font-weight="600" font-family="'Geist', 'Inter', system-ui, sans-serif" text-anchor="middle">Phone app</text>
+      <text x="520" y="624" fill="#5a4f60" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">adults' phones</text>
+
+      <!-- Legend strip -->
+      <line x1="40" y1="664" x2="680" y2="664" stroke="#201824" stroke-opacity="0.10" stroke-width="0.8"/>
+      <text x="40" y="680" fill="#5a4f60" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+      <rect x="40" y="692" width="14" height="10" rx="2" fill="#6f1f8f" fill-opacity="0.08" stroke="#6f1f8f" stroke-width="1"/>
+      <text x="60" y="700" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif">Focal</text>
+      <rect x="112" y="692" width="14" height="10" rx="2" fill="#ffffff" stroke="#201824" stroke-width="1"/>
+      <text x="132" y="700" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif">Cloud Function</text>
+      <rect x="220" y="692" width="14" height="10" rx="2" fill="#201824" fill-opacity="0.05" stroke="#5a4f60" stroke-width="1"/>
+      <text x="240" y="700" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif">Google data</text>
+      <rect x="312" y="692" width="14" height="10" rx="2" fill="#8b7a91" fill-opacity="0.12" stroke="#8b7a91" stroke-width="1"/>
+      <text x="332" y="700" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif">Client / outside</text>
+      <line x1="428" y1="697" x2="456" y2="697" stroke="#5a4f60" stroke-width="1.2" marker-end="url(#dl-arrow)"/>
+      <text x="464" y="700" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif">Data flow</text>
+      <line x1="528" y1="697" x2="556" y2="697" stroke="#5a4f60" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dl-arrow)"/>
+      <text x="564" y="700" fill="#5a4f60" font-size="8.5" font-family="'Geist', 'Inter', system-ui, sans-serif">Push notification</text>
+    </svg>
