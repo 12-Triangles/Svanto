@@ -34,6 +34,49 @@
     startButton?.focus()
   }
 
+  const REPO = 'https://github.com/12-Triangles/Daylight'
+  const toc = [
+    { id: 'try-it', label: 'Try it' },
+    {
+      id: 'photo-frame',
+      label: 'Turning a photo frame into the board',
+      children: [
+        { id: 'developer-mode', label: 'Android Developer mode' },
+        { id: 'freekiosk', label: 'FreeKiosk' },
+        { id: 'start-up-scripts', label: 'Start-up scripts' },
+      ],
+    },
+    { id: 'the-wall', label: 'What the wall is for' },
+    { id: 'oat-milk', label: 'Following the oat milk' },
+    { id: 'frozen-browser', label: 'Building for a frozen browser' },
+    { id: 'owned-by-the-family', label: 'Owned by the family' },
+    {
+      id: 'how-we-built-it',
+      label: 'How we built it',
+      children: [{ id: 'skills', label: 'Skills we used' }],
+    },
+    {
+      id: 'setup',
+      label: 'Set it up yourself',
+      children: [
+        { id: 'setup-demo', label: 'Try the local demo' },
+        { id: 'setup-household', label: 'Run your own household' },
+        { id: 'setup-pair', label: 'Pair a display' },
+        { id: 'setup-wall', label: 'Put it on the wall' },
+        { id: 'setup-develop', label: 'Develop and contribute' },
+      ],
+    },
+  ]
+
+  // Routes live in the hash (svelte-spa-router), so in-page links scroll by script instead of changing it.
+  function jumpTo(event, id) {
+    event.preventDefault()
+    const target = document.getElementById(id)
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+    target.focus({ preventScroll: true })
+  }
+
   onMount(() => {
     window.scrollTo(0, 0)
   })
@@ -98,6 +141,52 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #8b7a91;
+  }
+
+  .source-link {
+    margin: 16px 0 0;
+    font-size: 15px;
+    color: #5a4f60;
+  }
+
+  .source-link a,
+  .toc a {
+    color: #6f1f8f;
+  }
+
+  .toc {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(42, 24, 51, 0.1);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  .toc ol ol {
+    padding-left: 20px;
+    font-size: 15px;
+  }
+
+  .toc a {
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    text-decoration: underline;
+  }
+
+  /* Keeps jumped-to headings clear of the fixed nav bar. */
+  article [id] {
+    scroll-margin-top: 64px;
+  }
+
+  article [id]:focus {
+    outline: none;
   }
 
   article {
@@ -308,8 +397,31 @@
       <span>Android</span>
       <span>FreeKiosk</span>
       <span>Personal Build</span>
+      <span>Open Source</span>
     </div>
+    <p class="source-link">
+      The source is on GitHub:
+      <a href={REPO}>12-Triangles/Daylight</a>
+    </p>
   </header>
+
+  <nav class="toc" aria-label="Contents">
+    <div class="eyebrow">Contents</div>
+    <ol>
+      {#each toc as item (item.id)}
+        <li>
+          <a href="#{item.id}" onclick={(event) => jumpTo(event, item.id)}>{item.label}</a>
+          {#if item.children}
+            <ol>
+              {#each item.children as child (child.id)}
+                <li><a href="#{child.id}" onclick={(event) => jumpTo(event, child.id)}>{child.label}</a></li>
+              {/each}
+            </ol>
+          {/if}
+        </li>
+      {/each}
+    </ol>
+  </nav>
 
   <article>
     <figure class="shots">
@@ -330,7 +442,7 @@
     </figure>
 
     <section class="demo">
-      <h2>Try it</h2>
+      <h2 id="try-it" tabindex="-1">Try it</h2>
       <p>
         This is the real app with a sample family. It runs only in your browser,
         connects to nothing, and forgets everything when you reset or leave.
@@ -388,7 +500,7 @@
     </section>
 
     <section>
-      <h2>Turning a photo frame into the board</h2>
+      <h2 id="photo-frame" tabindex="-1">Turning a photo frame into the board</h2>
       <p>
         Daylight started as a
         <a href="https://www.walmart.com/ip/NexFoto-27-Inch-Touchscreen-Digital-Picture-Frame-FHD-WiFi-Photo-Frame-Electronic-64GB-Add-Photos-Google-Photos-Upload-Videos-via-APP-USB-Gifts-Chris/20760616376">NexFoto digital photo frame</a>: a 27-inch,
@@ -398,7 +510,7 @@
         be undone. No system partition was modified.
       </p>
 
-      <h3>1. Android Developer mode</h3>
+      <h3 id="developer-mode" tabindex="-1">1. Android Developer mode</h3>
       <p>
         Tapping <strong>Build number</strong> seven times in Settings unlocks
         Developer options. Turning on USB debugging there lets a computer reach
@@ -410,7 +522,7 @@
 adb shell pm disable-user --user 0 com.waophoto.smartframe
 adb shell settings put system accelerometer_rotation 0</code></pre>
 
-      <h3>2. FreeKiosk</h3>
+      <h3 id="freekiosk" tabindex="-1">2. FreeKiosk</h3>
       <p>
         The plan called for Fully Kiosk, but the features we needed require a
         paid license. FreeKiosk is open source and works without Google Play
@@ -428,7 +540,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         PIN to leave.
       </p>
 
-      <h3>3. Start-up scripts</h3>
+      <h3 id="start-up-scripts" tabindex="-1">3. Start-up scripts</h3>
       <p>
         Portrait would not survive a reboot. The firmware pins the screen to
         landscape until the photo app announces that it is running, and that
@@ -452,7 +564,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
     </section>
 
     <section>
-      <h2>What the wall is for</h2>
+      <h2 id="the-wall" tabindex="-1">What the wall is for</h2>
       <p>
         Walking past, you can read what is happening today, who needs to be where, and what
         is left on the grocery list. Kids tick off chores and collect stars
@@ -473,7 +585,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
     </section>
 
     <section>
-      <h2>Following the oat milk</h2>
+      <h2 id="oat-milk" tabindex="-1">Following the oat milk</h2>
       <p>
         An adult adds oat milk from a phone. The item goes into Firestore, and
         the wall, which is listening, can show it right away. A Cloud Function
@@ -502,7 +614,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
     </section>
 
     <section>
-      <h2>Building for a frozen browser</h2>
+      <h2 id="frozen-browser" tabindex="-1">Building for a frozen browser</h2>
       <p>
         The panel runs Android 10 with a web view that stopped at Chrome 111.
         Builds target that version, and browser tests run on a pinned copy of
@@ -527,7 +639,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
     </section>
 
     <section>
-      <h2>Owned by the family</h2>
+      <h2 id="owned-by-the-family" tabindex="-1">Owned by the family</h2>
       <p>
         Events live in Google Calendar, lists in Google Tasks, and chores and
         stars in a Google Sheet, all in the family's own account. Firebase
@@ -562,7 +674,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
     </section>
 
     <section>
-      <h2>How we built it</h2>
+      <h2 id="how-we-built-it" tabindex="-1">How we built it</h2>
       <p>
         Daylight was inspired by
         <a href="https://www.skylightframe.com/">Skylight</a>, the family
@@ -581,7 +693,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         Chrome 111 requirement.
       </p>
 
-      <h3>Skills we used</h3>
+      <h3 id="skills" tabindex="-1">Skills we used</h3>
       <dl>
         <dt>Impeccable</dt>
         <dd>
@@ -623,6 +735,94 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         Claude Code's <code>/goal</code> command carried two of the larger
         jobs, the frame conversion and the Svelte port, by checking the work
         against a written definition of done.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="setup" tabindex="-1">Set it up yourself</h2>
+      <p>
+        Daylight is open source under the Apache 2.0 license, at
+        <a href={REPO}>12-Triangles/Daylight</a>. It is an early, experimental
+        release, not a supported appliance, so start with the demo and read the
+        code before trusting it with a real household.
+      </p>
+
+      <h3 id="setup-demo" tabindex="-1">1. Try the local demo</h3>
+      <p>
+        You need Node 22.18 or newer and Java 21 or newer, for the Firebase
+        emulators. From the Daylight folder:
+      </p>
+      <pre><code>npm ci
+npm run setup</code></pre>
+      <p>
+        Choose <strong>Local demo</strong>. The script builds the app, starts
+        the emulators, loads a fictional family, and prints the address and
+        pairing steps. The demo PIN is 2468. To try the phone side on the same
+        computer, open the demo in a second browser profile at phone width,
+        choose <strong>Sign in with Google</strong>, add an emulator account as
+        <code>alex@example.com</code>, and enter the pairing code the board
+        shows.
+      </p>
+
+      <h3 id="setup-household" tabindex="-1">2. Run your own household</h3>
+      <p>
+        Run the same command and choose <strong>Household Firebase
+        project</strong>. Each household runs its own Firebase project, so you
+        need the Google Cloud CLI, a billing account, and a Google account set
+        aside for the household. Screensaver photos also need a TinyPNG API
+        key. The script creates what is missing, prepares the household
+        spreadsheet and grocery list, walks you through the console steps for
+        sign-in and Google OAuth, and shows where it will deploy before it
+        does.
+      </p>
+      <p>
+        The code is free, but cloud usage, kiosk software, hardware, and
+        optional AI services can cost money; set billing alerts. Choose your
+        own board PIN, never the demo one. The
+        <a href="{REPO}/blob/main/docs/setup.md">setup guide</a> covers the
+        manual steps and recovery, alongside the
+        <a href="{REPO}/blob/main/docs/privacy.md">privacy</a> and
+        <a href="{REPO}/blob/main/docs/architecture.md">architecture</a> notes.
+      </p>
+
+      <h3 id="setup-pair" tabindex="-1">3. Pair a display</h3>
+      <p>
+        Open Daylight on the display and on your phone. Sign in on the phone as
+        an approved adult, go to <strong>Settings → Pair a board</strong>, and
+        enter the six-character code the display shows. After the first
+        pairing the phone opens <strong>Set up your household</strong>: people
+        and time zone, calendar, chores, rewards, kitchen inventory, and dinner
+        preferences. <strong>Continue</strong> skips a step and
+        <strong>Finish later</strong> picks it up again from Settings. More
+        displays can pair at any time and share the same setup.
+      </p>
+
+      <h3 id="setup-wall" tabindex="-1">4. Put it on the wall</h3>
+      <p>
+        Any screen with a browser can show the board. For a dedicated panel,
+        the <a href="#photo-frame" onclick={(event) => jumpTo(event, 'photo-frame')}>photo
+        frame steps</a> above cover Developer mode, FreeKiosk, and starting up
+        in portrait. The Chrome 111 support exists for that older Android
+        panel; a new install should use a maintained browser and operating
+        system.
+      </p>
+
+      <h3 id="setup-develop" tabindex="-1">5. Develop and contribute</h3>
+      <p>The same checks run before every change:</p>
+      <pre><code>npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run compat
+npm run test:emulators</code></pre>
+      <p>
+        Browser tests need Playwright's Chromium
+        (<code>npx playwright install chromium</code>) and the pinned Chrome 111
+        (<code>bash scripts/get-chromium-111.sh</code>), then
+        <code>npm run test:e2e</code>. Read the
+        <a href="{REPO}/blob/main/CONTRIBUTING.md">contributing guide</a> and
+        <a href="{REPO}/blob/main/SECURITY.md">security policy</a> before
+        opening an issue. It is a community project with no support promise.
       </p>
     </section>
 
