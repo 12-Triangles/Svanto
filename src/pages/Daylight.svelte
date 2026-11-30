@@ -78,6 +78,10 @@
     color: #403547;
   }
 
+  article a {
+    color: #6f1f8f;
+  }
+
   article section + section {
     margin-top: 34px;
   }
@@ -210,7 +214,8 @@
     <section>
       <h2>Turning a photo frame into the board</h2>
       <p>
-        Daylight started as a NexFoto digital photo frame: a 27-inch,
+        Daylight started as a
+        <a href="https://www.walmart.com/ip/NexFoto-27-Inch-Touchscreen-Digital-Picture-Frame-FHD-WiFi-Photo-Frame-Electronic-64GB-Add-Photos-Google-Photos-Upload-Videos-via-APP-USB-Gifts-Chris/20760616376">NexFoto digital photo frame</a>: a 27-inch,
         1440 × 2560 touch panel with Android 10 underneath. Out of the box it
         boots into its own photo app and wakes up in landscape. The goal was a
         portrait display that starts by itself, shows only the board, and can
