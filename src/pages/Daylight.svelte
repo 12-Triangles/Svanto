@@ -189,6 +189,29 @@
     color: #5a4f60;
   }
 
+  .diagram {
+    margin: 24px 0;
+  }
+
+  .diagram-scroll {
+    overflow-x: auto;
+  }
+
+  .diagram img {
+    display: block;
+    width: 100%;
+    /* Below this width the 8px labels stop being readable, so the figure scrolls instead. */
+    min-width: 560px;
+    height: auto;
+  }
+
+  .diagram figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #5a4f60;
+  }
+
   .demo-frame {
     position: relative;
     max-width: 540px;
@@ -511,6 +534,20 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         keeps a working copy for the board. Google credentials stay on the
         server, so the device on the wall never holds them.
       </p>
+      <figure class="diagram">
+        <div class="diagram-scroll">
+          <img
+            src="/assets/daylight-architecture.svg"
+            width="720"
+            height="728"
+            loading="lazy"
+            alt="Architecture: the family Google account holds Calendar, Sheets, Tasks, Gmail and Drive, which the KIDA assistant edits directly. In Firebase, sync jobs read Google every two to five minutes and mirror it into Firestore; device writes trigger write-back to Google; a notify function pushes reminders to phones. The wall board and the phone app stay in live sync with Firestore." />
+        </div>
+        <figcaption>
+          Google holds the family's data; Firebase keeps the working copy the
+          wall and phones read.
+        </figcaption>
+      </figure>
       <p>
         An adult pairs the wall from a phone, which gives it a limited identity
         of its own. Settings and other adult actions on the wall sit behind a
