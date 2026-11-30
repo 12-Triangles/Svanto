@@ -10,22 +10,27 @@
   const BOARD_WIDTH = 810
   const BOARD_HEIGHT = 1440
 
+  const PHONE_WIDTH = 360
+  const PANE_GAP = 24
+
   let demoOpen = $state(false)
   let demoRun = $state(0)
   let demoWidth = $state(0)
-  let pageWidth = $state(0)
   let startButton = $state()
-  let view = $state('board')
-  // Below the page's own breakpoint the board is too small to read, so the phone app is the only view.
-  const wide = $derived(pageWidth > 760)
-  const phone = $derived(!wide || view === 'phone')
-  const phoneHeight = $derived(wide ? 780 : 640)
-  const scale = $derived(demoWidth / BOARD_WIDTH)
+  // Below this width the board is too small to read beside the phone, so the phone app is the only view.
+  const split = $derived(demoWidth >= 760)
+  const boardWidth = $derived(demoWidth - PHONE_WIDTH - PANE_GAP)
+  const phoneWidth = $derived(split ? PHONE_WIDTH : Math.min(demoWidth, 390))
+  const paneHeight = $derived(split ? Math.round((boardWidth * BOARD_HEIGHT) / BOARD_WIDTH) : 640)
 
   function focusDemo(event) {
-    // Switching views keeps focus on the picker.
-    if (document.activeElement?.closest('.demo-views')) return
     event.currentTarget.focus({ preventScroll: true })
+  }
+
+  async function openDemo(event) {
+    demoOpen = true
+    await tick()
+    jumpTo(event, 'demo')
   }
 
   async function closeDemo() {
@@ -52,39 +57,39 @@
     gap: 18px;
   }
 
-  .demo-top {
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
   .logo {
     display: block;
     width: 44px;
     height: 44px;
   }
 
+  .poster,
   .demo-frame {
     position: relative;
-    /* The poster fits the first screen; the open board may grow to its readable size. */
-    width: min(100%, 540px, calc((100svh - 330px) * 0.5625));
-    min-width: min(100%, 300px);
     overflow: hidden;
     border: 1px solid rgba(38, 40, 43, 0.12);
     box-shadow: 0 18px 40px -24px rgba(38, 40, 43, 0.35);
   }
 
-  .demo-frame.open {
-    width: min(100%, 540px);
+  /* The poster fits the first screen. */
+  .poster {
+    width: min(100%, 540px, calc((100svh - 330px) * 0.5625));
+    min-width: min(100%, 300px);
   }
 
-  .demo-frame.phone {
-    width: min(100%, 390px);
+  .demo-panes {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
   }
 
-  .demo-frame img {
+  .demo-frame {
+    flex: none;
+    background: #fbf7ee;
+  }
+
+  .poster img {
     display: block;
     width: 100%;
     height: auto;
@@ -126,24 +131,13 @@
     background: #5a1874;
   }
 
-  .demo .demo-views button[aria-pressed='false'] {
-    color: #6f1f8f;
-    background: transparent;
-    box-shadow: inset 0 0 0 2px #6f1f8f;
-  }
-
-  .demo .demo-views button[aria-pressed='false']:hover {
-    background: rgba(111, 31, 143, 0.08);
-  }
-
-  .demo-views,
   .demo-actions {
     display: flex;
     justify-content: center;
     gap: 12px;
   }
 
-  /* Below 760px the view picker is gone, so the logo shrinks to let the product rise. */
+  /* On small screens the logo shrinks to let the product rise. */
   @media (max-width: 760px) {
     .demo {
       gap: 12px;
@@ -218,8 +212,6 @@
   }
 </style>
 
-<svelte:window bind:innerWidth={pageWidth} />
-
 <CaseStudy
   title="Daylight Board"
   standfirst="A family board for the kitchen wall, built on the calendar and lists a family already owns."
@@ -229,65 +221,73 @@
   {#snippet media()}
     <div class="demo">
       <!-- The Daylight brand guide forbids shadows on the logo. -->
-      <div class="demo-top">
-        <img class="logo" src="/assets/daylight.svg" width="44" height="44" alt="Daylight" />
-        {#if wide}
-          <div class="demo-views" role="group" aria-label="Demo view">
-            {#each [['board', 'Wall board'], ['phone', 'Phone']] as [id, label] (id)}
-              <button type="button" aria-pressed={view === id} onclick={() => (view = id)}>{label}</button>
-            {/each}
-          </div>
-        {/if}
-      </div>
-      <div
-        class={['demo-frame', { phone: phone && wide, open: demoOpen }]}
-        bind:clientWidth={demoWidth}
-        style:height={phone && (demoOpen || wide)
-          ? `${phoneHeight}px`
-          : demoOpen
-            ? `${BOARD_HEIGHT * scale}px`
-            : null}>
-        {#if demoOpen}
-          {#key `${demoRun}-${phone}`}
-            <!-- No allow-same-origin: the demo gets an opaque origin, apart from this site. Its forms
-                 are handled in script; the CSP in firebase.json stops any real submission. -->
-            <iframe
-              src="/daylight-demo/index.html"
-              title={phone ? 'Daylight phone demo' : 'Daylight wall board demo'}
-              sandbox="allow-scripts allow-forms"
-              referrerpolicy="no-referrer"
-              width={phone ? demoWidth : BOARD_WIDTH}
-              height={phone ? phoneHeight : BOARD_HEIGHT}
-              style:transform={phone ? null : `scale(${scale})`}
-              onload={focusDemo}></iframe>
-          {/key}
-        {:else}
-          {#if !(phone && wide)}
-            <img src="/assets/daylight-home.png" width="720" height="1280" alt="Daylight home screen: a seven-day calendar above a chore list and a grocery list" />
-          {/if}
-          <div class="demo-cover">
-            <button type="button" bind:this={startButton} onclick={() => (demoOpen = true)}>
-              Try the live demo
-            </button>
-          </div>
-        {/if}
-      </div>
-      {#if demoOpen}
-        <div class="demo-actions">
-          <button type="button" onclick={() => demoRun++}>Reset demo</button>
-          <button type="button" onclick={closeDemo}>Close demo</button>
+      <img class="logo" src="/assets/daylight.svg" width="44" height="44" alt="Daylight" />
+      <div class="poster">
+        <img src="/assets/daylight-home.png" width="720" height="1280" alt="Daylight home screen: a seven-day calendar above a chore list and a grocery list" />
+        <div class="demo-cover">
+          <button type="button" onclick={openDemo}>Try the live demo</button>
         </div>
-      {/if}
-      <p class="demo-note">
-        This is the real app with a sample family. It runs only in your browser,
-        connects to nothing, and forgets everything when you reset or leave.
-        {#if wide}
-          Adult areas on the wall board ask for a PIN; any four digits open them
-          here. Switch to Phone to see what adults use; each view starts fresh.
-        {/if}
-      </p>
+      </div>
     </div>
   {/snippet}
+
+    <section>
+      <h2 id="how-we-built-it" tabindex="-1">Inspiration and how it was built</h2>
+      <p>
+        Daylight was inspired by
+        <a href="https://www.skylightframe.com/">Skylight</a>, the family
+        calendar frame, and by the shared Gmail account our family already
+        runs. We listed every Skylight feature and mapped each one to a Google
+        service the family already had: events to Google Calendar, lists to
+        Google Tasks, chores and stars to Google Sheets. That list became 40
+        tasks for agents and 10 for people.
+      </p>
+      <p>
+        Those tasks were built with Claude Code, each
+        piece of work in its own branch. More than 300 commits and 80 pull
+        requests landed between November 13 and 26, 2026. A person approved the
+        mocks and checked builds on the panel. The first version of the app was
+        Angular; a later port to Svelte 5 and Vite kept the screens and the
+        Chrome 111 requirement.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="features" tabindex="-1">Features</h2>
+      <figure class="shots wide">
+        <img
+          src="/assets/daylight-home.png"
+          width="720"
+          height="1280"
+          alt="Daylight home screen: a seven-day calendar above a chore list and a grocery list" />
+        <img
+          src="/assets/daylight-chores.png"
+          width="720"
+          height="1280"
+          alt="Daylight chores screen: two children's chores and star totals above a weekly progress grid" />
+        <figcaption>
+          Home and Chores during development. The family and everything on their
+          schedule are sample data.
+        </figcaption>
+      </figure>
+      <p>
+        Walking past, you can read what is happening today, who needs to be where, and what
+        is left on the grocery list. Kids tick off chores and collect stars
+        without signing in to anything. Adults use the same app on their phones.
+      </p>
+      <p>
+        The board is furniture first. The smallest text on the wall is 24
+        pixels, touch targets are at least 64, and most actions are meant to
+        take one or two taps.
+      </p>
+      <p>
+        Beyond the week, chores, and lists, there are meals, rewards,
+        countdowns, weather, and clock timers. A cooking view keeps the recipe
+        on screen while a timer runs over it. When nobody is using the board it
+        becomes a photo album, pairing landscape photos two to a page, and it
+        dims itself overnight.
+      </p>
+    </section>
 
     <section>
       <h2 id="photo-frame" tabindex="-1">Turning a photo frame into the board</h2>
@@ -354,152 +354,7 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
     </section>
 
     <section>
-      <h2 id="the-wall" tabindex="-1">What the wall is for</h2>
-      <figure class="shots wide">
-        <img
-          src="/assets/daylight-home.png"
-          width="720"
-          height="1280"
-          alt="Daylight home screen: a seven-day calendar above a chore list and a grocery list" />
-        <img
-          src="/assets/daylight-chores.png"
-          width="720"
-          height="1280"
-          alt="Daylight chores screen: two children's chores and star totals above a weekly progress grid" />
-        <figcaption>
-          Home and Chores during development. The family and everything on their
-          schedule are sample data.
-        </figcaption>
-      </figure>
-      <p>
-        Walking past, you can read what is happening today, who needs to be where, and what
-        is left on the grocery list. Kids tick off chores and collect stars
-        without signing in to anything. Adults use the same app on their phones.
-      </p>
-      <p>
-        The board is furniture first. The smallest text on the wall is 24
-        pixels, touch targets are at least 64, and most actions are meant to
-        take one or two taps.
-      </p>
-      <p>
-        Beyond the week, chores, and lists, there are meals, rewards,
-        countdowns, weather, and clock timers. A cooking view keeps the recipe
-        on screen while a timer runs over it. When nobody is using the board it
-        becomes a photo album, pairing landscape photos two to a page, and it
-        dims itself overnight.
-      </p>
-    </section>
-
-    <section>
-      <h2 id="oat-milk" tabindex="-1">Following the oat milk</h2>
-      <p>
-        An adult adds oat milk from a phone. The item goes into Firestore, and
-        the wall, which is listening, can show it right away. A Cloud Function
-        then creates the matching item in Google Tasks and records its ID. The
-        next scheduled sync recognizes it as the same item.
-      </p>
-      <p>
-        The path back needed care. If someone tapped an item while a sync was
-        in flight, the older Google value could overwrite the newer tap. The
-        sync now checks that the record is still the version it read before
-        writing.
-      </p>
-      <p>
-        Scheduled jobs copy Google Calendar into Firestore every five minutes
-        and Tasks and Sheets every two. Chores need the same care: a retried
-        write must not pay a child twice. Completions carry stable identifiers,
-        so one tap earns its stars once.
-      </p>
-      <p>
-        Four end-to-end scenarios follow whole household actions through the
-        real sync code, against a fake Google account and a synthetic family.
-        They start from an empty database, and that caught a bug the earlier
-        tests had missed: sync was dropping an ID the screens depended on, and
-        the old sample data had always included it.
-      </p>
-    </section>
-
-    <section>
-      <h2 id="frozen-browser" tabindex="-1">Building for a frozen browser</h2>
-      <p>
-        The panel runs Android 10 with a web view that stopped at Chrome 111.
-        Builds target that version, and browser tests run on a pinned copy of
-        it, so compatibility problems show up before they reach the wall.
-      </p>
-      <p>
-        Speed came from removing repeated work. Chores was expanding the same
-        recurring dates for several people and days. Reusing those dates took
-        the first visit from about 500 to about 150 milliseconds, measured in a
-        browser test with the CPU throttled six times. Keeping visited screens
-        mounted cut the return to Chores from roughly 750 to 30 milliseconds
-        under the same throttle. These are development measurements; they were
-        not taken on the panel itself.
-      </p>
-      <p>
-        Motion follows the spring timings of Fluid Functionalism, ported to
-        what Chrome 111 can run, and respects reduced motion. Reminders go to
-        phones, because the panel cannot receive web push. If the network
-        drops, the board shows its saved copy and queues supported changes
-        until it reconnects.
-      </p>
-    </section>
-
-    <section>
-      <h2 id="owned-by-the-family" tabindex="-1">Owned by the family</h2>
-      <p>
-        Events live in Google Calendar, lists in Google Tasks, and chores and
-        stars in a Google Sheet, all in the family's own account. Firebase
-        keeps a working copy for the board. Google credentials stay on the
-        server, so the device on the wall never holds them.
-      </p>
-      <figure class="diagram wide">
-        <div class="diagram-scroll">
-          <img
-            src="/assets/daylight-architecture.svg"
-            width="720"
-            height="728"
-            loading="lazy"
-            alt="Architecture: the family Google account holds Calendar, Sheets, Tasks, Gmail and Drive, which the KIDA assistant edits directly. In Firebase, sync jobs read Google every two to five minutes and mirror it into Firestore; device writes trigger write-back to Google; a notify function pushes reminders to phones. The wall board and the phone app stay in live sync with Firestore." />
-        </div>
-        <figcaption>
-          Google holds the family's data; Firebase keeps the working copy the
-          wall and phones read.
-        </figcaption>
-      </figure>
-      <p>
-        An adult pairs the wall from a phone, which gives it a limited identity
-        of its own. Settings and other adult actions on the wall sit behind a
-        PIN. Adults sign in on their phones, where they can also upload photos
-        for the screensaver.
-      </p>
-      <p>
-        An AI assistant called KIDA helps keep things current, such as turning
-        a school message into a calendar event. Its instructions are to propose
-        changes to anything a person created and leave the decision to an adult.
-      </p>
-    </section>
-
-    <section>
-      <h2 id="how-we-built-it" tabindex="-1">How we built it</h2>
-      <p>
-        Daylight was inspired by
-        <a href="https://www.skylightframe.com/">Skylight</a>, the family
-        calendar frame, and by the shared Gmail account our family already
-        runs. We listed every Skylight feature and mapped each one to a Google
-        service the family already had: events to Google Calendar, lists to
-        Google Tasks, chores and stars to Google Sheets. That list became 40
-        tasks for agents and 10 for people.
-      </p>
-      <p>
-        Those tasks were built with Claude Code, each
-        piece of work in its own branch. More than 300 commits and 80 pull
-        requests landed between November 13 and 26, 2026. A person approved the
-        mocks and checked builds on the panel. The first version of the app was
-        Angular; a later port to Svelte 5 and Vite kept the screens and the
-        Chrome 111 requirement.
-      </p>
-
-      <h3 id="skills" tabindex="-1">Skills we used</h3>
+      <h2 id="skills" tabindex="-1">Skills used</h2>
       <dl>
         <dt>Impeccable</dt>
         <dd>
@@ -542,6 +397,158 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         jobs, the frame conversion and the Svelte port, by checking the work
         against a written definition of done.
       </p>
+    </section>
+
+    <section>
+      <h2 id="speed" tabindex="-1">Speed optimizations</h2>
+      <p>
+        The panel runs Android 10 with a web view that stopped at Chrome 111.
+        Builds target that version, and browser tests run on a pinned copy of
+        it, so compatibility problems show up before they reach the wall.
+      </p>
+      <p>
+        Speed came from removing repeated work. Chores was expanding the same
+        recurring dates for several people and days. Reusing those dates took
+        the first visit from about 500 to about 150 milliseconds, measured in a
+        browser test with the CPU throttled six times. Keeping visited screens
+        mounted cut the return to Chores from roughly 750 to 30 milliseconds
+        under the same throttle. These are development measurements; they were
+        not taken on the panel itself.
+      </p>
+      <p>
+        Motion follows the spring timings of Fluid Functionalism, ported to
+        what Chrome 111 can run, and respects reduced motion. Reminders go to
+        phones, because the panel cannot receive web push. If the network
+        drops, the board shows its saved copy and queues supported changes
+        until it reconnects.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="architecture" tabindex="-1">Architecture</h2>
+      <h3 id="owned-by-the-family" tabindex="-1">Owned by the family</h3>
+      <p>
+        Events live in Google Calendar, lists in Google Tasks, and chores and
+        stars in a Google Sheet, all in the family's own account. Firebase
+        keeps a working copy for the board. Google credentials stay on the
+        server, so the device on the wall never holds them.
+      </p>
+      <figure class="diagram wide">
+        <div class="diagram-scroll">
+          <img
+            src="/assets/daylight-architecture.svg"
+            width="720"
+            height="728"
+            loading="lazy"
+            alt="Architecture: the family Google account holds Calendar, Sheets, Tasks, Gmail and Drive, which the KIDA assistant edits directly. In Firebase, sync jobs read Google every two to five minutes and mirror it into Firestore; device writes trigger write-back to Google; a notify function pushes reminders to phones. The wall board and the phone app stay in live sync with Firestore." />
+        </div>
+        <figcaption>
+          Google holds the family's data; Firebase keeps the working copy the
+          wall and phones read.
+        </figcaption>
+      </figure>
+      <p>
+        An adult pairs the wall from a phone, which gives it a limited identity
+        of its own. Settings and other adult actions on the wall sit behind a
+        PIN. Adults sign in on their phones, where they can also upload photos
+        for the screensaver.
+      </p>
+      <p>
+        An AI assistant called KIDA helps keep things current, such as turning
+        a school message into a calendar event. Its instructions are to propose
+        changes to anything a person created and leave the decision to an adult.
+      </p>
+
+      <h3 id="oat-milk" tabindex="-1">Following the oat milk</h3>
+      <p>
+        An adult adds oat milk from a phone. The item goes into Firestore, and
+        the wall, which is listening, can show it right away. A Cloud Function
+        then creates the matching item in Google Tasks and records its ID. The
+        next scheduled sync recognizes it as the same item.
+      </p>
+      <p>
+        The path back needed care. If someone tapped an item while a sync was
+        in flight, the older Google value could overwrite the newer tap. The
+        sync now checks that the record is still the version it read before
+        writing.
+      </p>
+      <p>
+        Scheduled jobs copy Google Calendar into Firestore every five minutes
+        and Tasks and Sheets every two. Chores need the same care: a retried
+        write must not pay a child twice. Completions carry stable identifiers,
+        so one tap earns its stars once.
+      </p>
+      <p>
+        Four end-to-end scenarios follow whole household actions through the
+        real sync code, against a fake Google account and a synthetic family.
+        They start from an empty database, and that caught a bug the earlier
+        tests had missed: sync was dropping an ID the screens depended on, and
+        the old sample data had always included it.
+      </p>
+    </section>
+
+    <section class="wide">
+      <h2 id="demo" tabindex="-1">Live demo</h2>
+      <div class="demo wide" bind:clientWidth={demoWidth}>
+        <div class="demo-panes">
+          {#if split}
+            <div class="demo-frame" style:width="{boardWidth}px" style:height="{paneHeight}px">
+              {#if demoOpen}
+                {#key demoRun}
+                  <!-- No allow-same-origin: the demo gets an opaque origin, apart from this site. Its forms
+                       are handled in script; the CSP in firebase.json stops any real submission. -->
+                  <iframe
+                    src="/daylight-demo/index.html"
+                    title="Daylight wall board demo"
+                    sandbox="allow-scripts allow-forms"
+                    referrerpolicy="no-referrer"
+                    width={BOARD_WIDTH}
+                    height={BOARD_HEIGHT}
+                    style:transform="scale({boardWidth / BOARD_WIDTH})"
+                    onload={focusDemo}></iframe>
+                {/key}
+              {/if}
+            </div>
+          {/if}
+          <div class="demo-frame" style:width="{phoneWidth}px" style:height="{paneHeight}px">
+            {#if demoOpen}
+              {#key demoRun}
+                <iframe
+                  src="/daylight-demo/index.html"
+                  title="Daylight phone demo"
+                  sandbox="allow-scripts allow-forms"
+                  referrerpolicy="no-referrer"
+                  width={phoneWidth}
+                  height={paneHeight}
+                  onload={split ? null : focusDemo}></iframe>
+              {/key}
+            {/if}
+          </div>
+          {#if !demoOpen}
+            <div class="demo-cover">
+              <button type="button" bind:this={startButton} onclick={() => (demoOpen = true)}>
+                Try the live demo
+              </button>
+            </div>
+          {/if}
+        </div>
+        {#if demoOpen}
+          <div class="demo-actions">
+            <button type="button" onclick={() => demoRun++}>Reset demo</button>
+            <button type="button" onclick={closeDemo}>Close demo</button>
+          </div>
+        {/if}
+        <p class="demo-note">
+          This is the real app with a sample family. It runs only in your browser,
+          connects to nothing, and forgets everything when you reset or leave.
+          {#if split}
+            The wall board is on the left and the phone app adults use is on the
+            right. Adult areas on the board ask for a PIN; any four digits open
+            them here. The two views run separately, so a change in one does not
+            appear in the other.
+          {/if}
+        </p>
+      </div>
     </section>
 
     <section>
