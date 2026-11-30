@@ -527,7 +527,16 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
     <section>
       <h2>How we built it</h2>
       <p>
-        Daylight was planned as small tasks and built with Claude Code, each
+        Daylight was inspired by
+        <a href="https://www.skylightframe.com/">Skylight</a>, the family
+        calendar frame, and by the shared Gmail account our family already
+        runs. We listed every Skylight feature and mapped each one to a Google
+        service the family already had: events to Google Calendar, lists to
+        Google Tasks, chores and stars to Google Sheets. That list became 40
+        tasks for agents and 10 for people.
+      </p>
+      <p>
+        Those tasks were built with Claude Code, each
         piece of work in its own branch. More than 300 commits and 80 pull
         requests landed between November 13 and 26, 2026. A person approved the
         mocks and checked builds on the panel. The first version of the app was
@@ -541,6 +550,11 @@ adb shell dpm set-device-owner com.freekiosk/.DeviceAdminReceiver</code></pre>
         <dd>
           Shaped the design brief, documented the design system from the
           finished mocks, and ran the finish review on each screen.
+        </dd>
+        <dt>Logo Design</dt>
+        <dd>
+          Designed the Daylight logo, using
+          <a href="https://github.com/kaankiziltug/logo-design-skill">kaankiziltug/logo-design-skill</a>.
         </dd>
         <dt>Grill Me and Grilling</dt>
         <dd>
