@@ -1,0 +1,236 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acty City · 12 Triangles</title>
+<style>
+body,main{margin:0;position:absolute;inset:0;overflow:hidden;background:#101523;color:white;font:13px system-ui}
+section{position:absolute;width:100%;height:100%;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center}
+canvas{min-width:0;min-height:0;width:100%;height:100%;object-fit:cover;object-position:50% 49%}
+aside{position:fixed;right:16px;bottom:16px;padding:18px;background:#0a101bee;border:1px solid #ffffff30;border-radius:12px;width:254px;max-height:calc(100vh - 75px);overflow:auto;backdrop-filter:blur(12px)}
+label{display:flex;justify-content:space-between;margin-top:16px;align-items:center}
+input{width:116px;accent-color:#ffaf61}
+button{background:#ffffff18;color:white;border:none;border-radius:6px;padding:8px;cursor:pointer}
+#close{float:right;margin-top:-7px}
+#truck{width:100%;margin-top:17px}
+
+#hud{position:fixed;bottom:16px;left:16px;background:#0a101bd9;border:1px solid #ffffff24;padding:10px 14px;border-radius:10px;font:12px ui-monospace,monospace}
+#weather{font-size:12px;color:#c3d8ed;margin:8px 0}
+#live{width:auto}a{color:#b8d0ed;font-size:11px}
+#camera{margin-top:10px;width:100%}
+#map{position:fixed;width:clamp(112px,16vw,188px);height:auto;top:16px;left:16px;border:1px solid #ffffff42;border-radius:13px;pointer-events:none}
+
+#power{position:fixed;right:16px;bottom:16px;background:#0a101bef;border:1px solid #ffffff36;padding:12px 16px;border-radius:12px;color:white;min-width:220px;text-align:left;font:12px ui-monospace,monospace}
+#power strong{display:block;color:#78ffe4;font:600 15px system-ui;margin:7px 0 4px}
+#power small{color:#c7d2da;font-size:11px}
+#life{background:#293747;height:4px;margin-top:6px;border-radius:2px;overflow:hidden}
+#life div{background:#68efb0;height:100%}
+#hit{position:fixed;top:36%;left:50%;transform:translateX(-50%);text-shadow:0 1px 4px #000;font:bold 18px system-ui;pointer-events:none}
+@media(max-width:640px){#power{bottom:68px;right:10px;min-width:164px}}
+
+#pad{display:none}
+#hud{font-size:11px;padding:8px;left:9px;bottom:9px}
+#power{right:9px;bottom:9px;min-width:178px;padding:8px;font-size:11px}
+#power strong{font-size:13px;margin:3px 0}
+#map{width:clamp(78px,16vw,136px);left:9px;top:9px}
+@media(pointer:coarse),(max-width:600px){
+ #pad{display:flex;position:fixed;inset:auto 8px 8px;gap:4px;pointer-events:none}
+ #pad button{border:1px solid #ffffff70;background:#131524c9;touch-action:none;pointer-events:auto;user-select:none;-webkit-user-select:none;font:bold 20px system-ui;width:clamp(42px,12vw,56px);height:46px}
+ #pad button:active{background:#66287b}
+ #pad button:nth-child(3){margin-left:auto;font-size:12px}
+ #map{width:62px}
+ #hud{bottom:60px;font-size:10px}
+ #power{top:7px;bottom:auto;padding:6px;min-width:128px;font-size:10px}
+ #power small{display:none} #coins{font-size:9px}
+ #power strong{font-size:12px}
+ aside{inset:6px 6px auto auto;max-height:calc(100% - 52px);z-index:10}
+ body:has(aside:not([hidden])) #pad{display:none}
+}
+</style>
+<main><section><canvas width="1834" height="1296" aria-label="Click the poster to switch its light or the Honda Acty to toggle automatic driving"></canvas></section></main>
+<canvas hidden width="520" height="520" id="map" aria-label="District map. Gold marks the bus stop."></canvas><button id="hud"></button><button id="power" hidden><div id="coins" style="color:#ffcb5c;font-weight:bold;margin-bottom:4px"></div><span id="health"></span><div id="life"><div></div></div><strong id="held"></strong><small id="hint"></small></button><div id="hit"></div><div id="pad"><button data-key="ArrowLeft" aria-label="Left">←</button><button data-key="ArrowRight" aria-label="Right">→</button><button data-key="Space">Drift</button><button data-key="ArrowDown" aria-label="Brake or reverse">↓</button><button data-key="ArrowUp" aria-label="Accelerate">↑</button></div><aside hidden><button id="close" aria-label="Close">×</button><b>Bus stop · 04</b>
+<label>Live Omaha weather<input type="checkbox" id="live" checked></label>
+<div id="weather"></div><a href="https://www.weather.gov/oax/" target="_blank" rel="noopener">National Weather Service · Omaha</a>
+<label>Daylight<input id="day" type="range" value="21"></label>
+<label>Lightbox<input id="light" type="range" value="89"></label>
+<label>Rain<input id="rain" type="range" value="56"></label>
+<label>Snow<input id="snow" type="range" value="0"></label>
+<label>Wind<input id="wind" type="range" value="18"></label>
+<label>Cloud cover<input id="cloud" type="range" value="30"></label>
+<label>Fog<input id="mist" type="range" value="5"></label>
+<hr style="border:0;border-top:1px solid #ffffff30;margin:16px 0">
+<b>Honda Acty</b> · <output id="mode">Manual</output>
+<p style="line-height:1.7;margin-bottom:0">WASD or arrows · Drive and steer<br>Space · Hold in a turn above 16 mph<br>Release to boost · R Reset · C Camera<br>F / LB Fire · L Load<br>M Auto / manual · Q / E Shift<br>Drag to orbit · Shift + scroll to zoom<br>Gold coins add 20 kg each. Red rivals hunt you. At 15 coins, every rival hunts you.</p>
+<label>Crates <output id="kg">0 kg</output><input id="load" type="range" min="0" max="350" step="5" value="0"></label>
+<p id="spec"></p><small>Gamepad · RT / LT pedals · Left stick steer · RB drift · A reset · X camera</small>
+<button id="camera">Change camera · C</button><button id="truck">Start auto drive</button></aside>
+<script type=module>
+import {createTouchPan} from './touch_pan.js'
+const $=s=>document.querySelector(s), c=$('canvas'), g=c.getContext('2d'), panel=$('aside')
+const W=c.width,H=c.height,photo=new Image()
+photo.src='/assets/busstop.jpg'
+import {makeTruck} from './kei.js?v=gold16'
+import './omaha.js'
+await photo.decode()
+let truck
+ try{truck=makeTruck(photo)}catch(err){parent.postMessage({type:'acty:error'},location.origin);throw err}
+import {locator} from "./city.js"
+const drawLocator=locator($("#map"))
+$('#load').oninput=e=>truck.load(Number(e.target.value))
+if(!matchMedia("(pointer:coarse)").matches)createTouchPan({viewportEl:$('main'),stageEl:$('section'),getAspect:()=>W/H})
+const send=(data)=>parent.postMessage(data,location.origin)
+let cam=new URLSearchParams(location.search).get('ip')==='1',ctx,gain
+function controls(){panel.hidden=!panel.hidden;send({type:'is:telemetry',debugOpen:!panel.hidden})}
+$('#close').onclick=controls
+$('#camera').onclick=()=>truck.camera()
+$('#hud').onclick=controls
+$('#power').onclick=()=>{truck.key('KeyF',true);truck.key('KeyF',false)}
+for(const button of document.querySelectorAll('#pad button')){
+  const code=button.dataset.key
+  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);truck.key(code,true)}
+  button.onlostpointercapture=button.onpointercancel=()=>truck.key(code,false)
+  button.oncontextmenu=e=>e.preventDefault()
+ }
+ let view=0
+function mode(auto){
+ $('#truck').textContent=auto?'Stop auto drive':'Start auto drive'
+ $('#mode').textContent=auto?'Auto':'Manual'
+}
+$('#truck').onclick=()=>mode(truck.toggle())
+function drive(e){
+ if(e.altKey||e.metaKey||e.ctrlKey)return
+ if(paused)return
+ const down=e.type==='keydown'
+ if(down && ["INPUT","SELECT"].includes(e.target.tagName) && e.code.startsWith('Arrow'))return
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space',...'RWASDCFLMQE'.split('').map(s=>'Key'+s)].includes(e.code))return
+ e.preventDefault()
+ if(e.repeat)return
+ if(e.code==='KeyC'){if(down)truck.camera();return}
+ if(e.code==='KeyR'){if(down)truck.reset()}
+
+ else truck.key(e.code,down)
+
+}
+const bindings=new AbortController()
+for(const win of [window]){
+ for(const event of ['keydown','keyup'])win.addEventListener(event,drive,{signal:bindings.signal})
+ win.addEventListener('blur',truck.stop,{signal:bindings.signal})
+}
+addEventListener('pagehide',()=>bindings.abort())
+document.addEventListener('visibilitychange',()=>truck.stop())
+window.__IS_TOGGLE_AUDIO=async()=>{
+ if(!ctx){
+ ctx=new AudioContext()
+ const buf=ctx.createBuffer(1,ctx.sampleRate*5,ctx.sampleRate),a=buf.getChannelData(0)
+ let v=0
+ for(let i=0;i<a.length;i++)a[i]=v=v*.88+(Math.random()-.5)*.22
+ const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;gain=ctx.createGain();src.connect(gain).connect(ctx.destination);src.start()
+ await ctx.resume()
+ }else if(ctx.state==='running')await ctx.suspend();else await ctx.resume()
+ send({type:'is:telemetry',audioState:ctx.state==='running'?'on':'off'})
+}
+onmessage=e=>{
+ if(e.origin!==location.origin||e.source!==parent)return
+ if(e.data?.type==='acty:key'){
+  const {code,down}=e.data
+  if(/^Arrow(Up|Down|Left|Right)$|^Key[WASDCFLMQER]$|^Space$/.test(code))truck.key(code,down)
+  return
+ }
+ if(e.data?.type==='acty:stop'){truck.stop();return}
+ if(e.data?.type==='acty:visible'){paused=!e.data.visible;if(paused)truck.stop();return}
+ const {cmd,value}=e.data
+ if(cmd==='toggleControls')controls()
+ if(cmd==='toggleIp'||cmd==='toggleStream'||cmd==='setIp'){cam=value??!cam;send({type:'is:telemetry',ipStream:cam})}
+ if(cmd==='teardown'){bindings.abort();ctx?.close()}
+}
+const poster=new Path2D('M967 267L1415 244L1419 1008L971 978Z')
+function hit(e){
+ if(view!==2&&view!==3)return 0
+ const r=c.getBoundingClientRect(),s=Math.max(r.width/W,r.height/H)
+ const x=(e.clientX-r.left-(r.width-W*s)/2)/s,y=(e.clientY-r.top-(r.height-H*s)*.49)/s
+ return g.isPointInPath(poster,x,y)?1:truck.hit(x,y)?2:0
+}
+let pointer=null,dragged=false
+c.onpointerdown=e=>{
+ dragged=false
+ if(view===0&&e.pointerType==='mouse'){pointer=e.clientX;c.setPointerCapture(e.pointerId)}
+}
+c.onpointermove=e=>{
+ if(pointer!==null){
+  if(Math.abs(e.clientX-pointer)>2||dragged){truck.orbit(e.clientX-pointer);pointer=e.clientX;dragged=true}
+ }
+ c.style.cursor=view===0?(dragged?'grabbing':'grab'):hit(e)?'pointer':'default'
+}
+c.onpointerup=c.onpointercancel=()=>{pointer=null}
+c.addEventListener('wheel',e=>{if(view===0&&e.shiftKey){e.preventDefault();truck.zoom(e.deltaY)}},{passive:false})
+c.onclick=e=>{if(dragged)return;if(hit(e)===1)$('#light').value=+$('#light').value?0:90;else if(hit(e)===2)$('#truck').click();else controls()}
+function glow(x,y,w,h,color){
+ g.save();g.translate(x,y);g.scale(w,h)
+ const p=g.createRadialGradient(0,0,0,0,0,1);p.addColorStop(0,color);p.addColorStop(1,'transparent')
+ g.fillStyle=p;g.fillRect(-1,-1,2,2);g.restore()
+}
+const drops=Array.from({length:1800},()=>[Math.random()*2100,Math.random()*1400,.25+Math.random()])
+let last=0,n=0,paused=false,lastDraw=-100
+function draw(ms){
+ if(paused||document.hidden||ms-lastDraw<(view===2?100:14)){requestAnimationFrame(draw);return}
+ lastDraw=ms
+ const t=ms/1000,d=$('#day').value/100,l=$('#light').value/100,r=$('#rain').value/100
+ if(gain)gain.gain.value=r*.32
+ const snow=$('#snow').value/100,cloud=$('#cloud').value/100,mist=$('#mist').value/100
+ const wind=$('#wind').value*5*Number($('#wind').dataset.sign||1)
+ const state=truck.render(g,t,d,l,cloud,mist,r)
+ view=state.view;document.body.classList.toggle("playing",view<2)
+ c.dataset.position=[state.x,state.z,state.yaw,state.speed,state.steer].map(a=>a.toFixed(3)).join(',')
+ const h=state.h
+ drawLocator(h,view)
+ const game=h.game
+ $('#power').hidden=!panel.hidden||view>1&&!game.held&&!game.active&&!h.dead
+ $('#coins').textContent='◉ '+h.coins+'/15  ·  '+(h.coins===15?'ALL RIVALS':game.hunters+' chasing')+'  ·  '+h.payload+' kg'
+ $('#health').textContent='HP '+Math.ceil(h.hp)+' / 100   ·   KO '+game.ko
+ $('#life div').style.width=h.hp+'%'
+ $('#life div').style.background=h.hp<35?'#ff7651':'#68efb0'
+ $('#held').textContent=h.dead?'Respawn in '+Math.ceil(h.dead)+'s':game.active?game.active+' · '+game.remaining.toFixed(1)+'s':game.held?game.held+' ×'+game.ammo:'Find a glowing pickup'
+ $('#hint').textContent=h.dead?'Returning to bus stop':h.safe?'Protected · '+h.safe.toFixed(1)+'s':game.active==='Shield'?'F / LB  Release pulse':game.active?'Active':game.held==='Homing Missile'&&!game.target()?'Face a car to lock':game.held?'F / LB  Activate':'Drive through a mint cube'
+ $('#hit').textContent=!h.parked&&game.hit>0?'✕  HIT':''
+
+ const gear=state.speed<-.1?'R':(h.manual?'M':'D')+h.gear
+ const info=h.freeze>0?'FROZEN '+h.freeze.toFixed(1)+' s':h.oil>0?'SLIDING':h.flash?h.impact:h.drift?'DRIFT '+h.tier+' · '+h.charge.toFixed(1)+' s':h.boost?'BOOST ×'+h.chain:'ACTY'
+ $('#hud').textContent=h.parked?'Controls':gear+' · '+Math.round(Math.abs(state.speed)*2.237)+' mph  ·  '+info+' · '+['Follow','Overhead','Photo','Street 3D'][view]+'  ·  C ↻'
+ $('#hud').style.color=h.drift?'#ffc477':h.boost?'#8bffdc':'white'
+ c.dataset.drive=[h.hits,h.y.toFixed(3),h.drift,h.tier,h.chain,h.gear,h.mass,h.auto].join(',')
+ if(!panel.hidden){
+  mode(h.auto)
+  $('#load').max=350-h.coins*20;$('#load').value=h.crates;$('#kg').textContent=h.crates+' kg'
+  $('#spec').textContent=h.mass+' kg · '+(h.manual?'Manual':'Automatic')
+ }
+ if(view===2){
+ g.fillStyle='rgba(5,19,49,'+(.83*(1-d))+')';g.fillRect(0,0,W,H)
+ g.save();g.clip(poster);g.globalAlpha=l;g.drawImage(photo,0,0);g.restore()
+ g.globalCompositeOperation='screen'
+ g.globalAlpha=l*(1-d)
+ glow(1190,640,510,720,'#ff89c36a');glow(1180,1180,540,115,'#ffb2db80')
+ g.globalAlpha=1
+ g.globalCompositeOperation='source-over'
+ g.fillStyle='rgba(160,178,195,'+(mist*.46+cloud*.11)+')';g.fillRect(0,0,W,H)
+ }
+ g.fillStyle='#f5faff'
+ for(let i=0;i<1350*snow;i++){
+  const [a,b,z]=drops[i],u=((a+wind*t*.48+26*Math.sin(t+b))%2100+2100)%2100
+  g.globalAlpha=.49+.31*z;g.beginPath();g.arc(u,(b+t*105*z)%1400,2.7*z,0,7);g.fill()
+ }
+ g.globalAlpha=1
+ g.strokeStyle='#d4edff';g.lineWidth=1.3
+ for(let i=0;i<drops.length*r;i++){
+ const [a,b,z]=drops[i],y=(b+t*970*z)%1400-50,u=(a+2100+(t*wind*z)%2100+12*Math.sin(t+z))%2100-110
+ g.globalAlpha=.22*z;g.beginPath();g.moveTo(u,y);g.lineTo(u+wind*.024*z,y+24*z);g.stroke()
+ if((view===2||view===3)&&i<280*r){
+ const px=550+a*.18,py=247+(b+t*8*z)%600
+ g.globalAlpha=.48;g.beginPath();g.ellipse(px,py,1.6*z,3*z,0,0,7);g.stroke()
+ const f=(t*2+z*8)%1
+ g.globalAlpha=(1-f)*.4;g.beginPath();g.ellipse(a,1050+.08*a+b*.1,20*f,4*f,0,0,7);g.stroke()
+ }
+ }
+ g.globalAlpha=1
+ if(cam){g.fillStyle='#0002';for(let i=0;i<H;i+=4)g.fillRect(0,i,W,1);g.fillStyle='white';g.font='24px monospace';g.fillText('CAM 04   '+new Date().toLocaleTimeString(),60,H/2-Math.min(H,W*c.clientHeight/c.clientWidth)*.42)}
+ n++;if(ms-last>1000){send({type:'is:telemetry',fps:Math.round(n*1000/(ms-last))+' FPS'});last=ms;n=0}
+ requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw)
+send({type:'is:ready',audioState:'off',ipStream:cam,debugOpen:false})
+</script>
