@@ -1,5 +1,4 @@
-/* Shared by the Tic-Tac-Topia pages. The frame follows DESIGN.md; the game's own look stays inside its plates. */
-@font-face { font-family: 'Eczar'; font-weight: 400 800; font-display: swap; src: url('/tic-tac-topia/assets/eczar.woff2') format('woff2'); }
+/* Shared by the Tic-Tac-Topia pages. The policies follow DESIGN.md; the game's page adds topia.css. */
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 62px; }
@@ -16,32 +15,7 @@ p { margin: 0 0 20px; }
 .nav { position: fixed; z-index: 2; inset: 0 0 auto; display: flex; min-height: 42px; background: #222; font-size: 16px; line-height: 1.2; }
 .nav a { display: flex; align-items: center; padding: 12px; background: linear-gradient(219.01deg, #eb6c85, #c265e8); color: #fff; font-weight: 700; text-decoration: none; text-transform: uppercase; }
 .nav a:hover { filter: brightness(1.06); }
-.nav a:focus-visible, .hero a:focus-visible, .plate a:focus-visible { outline-color: #fff; outline-offset: -4px; }
-
-/* The game's plates */
-.hero { display: grid; align-content: end; min-height: min(860px, 100svh); padding: 42px 24px 56px; background: linear-gradient(transparent 38%, rgba(2, 40, 43, 0.82) 66%, #02282b), #02282b url('/tic-tac-topia/assets/harbor.jpg') center 42px / cover no-repeat; color: #f8efdc; text-align: center; }
-.hero div { justify-self: center; max-width: 680px; }
-.crest { display: flex; justify-content: center; align-items: end; margin-bottom: 8px; }
-.crest img { width: clamp(84px, 13vw, 120px); }
-.crest img:nth-child(2) { position: relative; z-index: 1; margin: 0 -18px 26px; }
-.hero h1 { margin: 0; color: #f8dfa0; font: 800 clamp(36px, 12vw, 84px)/1 'Eczar', serif; white-space: nowrap; }
-.hero p { margin: 12px auto 0; max-width: 34ch; font-size: 21px; line-height: 1.5; }
-.hero .status { margin-top: 24px; color: #f8dfa0; font-size: 18px; font-weight: 700; }
-.plate { background: #02282b; color: #e8e0cf; }
-.plate h2, .plate h3 { color: #f8dfa0; font-family: 'Eczar', serif; font-weight: 700; }
-.plate h2 { font-size: 36px; }
-
-.wrap { max-width: 1080px; margin: 0 auto; padding: 72px 24px; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 56px 96px; align-items: center; }
-.split.flip { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
-.split.flip > img { order: -1; }
-.cycle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0 0 32px; padding: 0; list-style: none; line-height: 1.4; }
-.cycle img { width: min(120px, 100%); margin-bottom: 10px; }
-.cycle b { display: block; color: #201824; }
-dl { margin: 0; border-top: 1px solid rgba(42, 24, 51, 0.12); }
-dl div { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid rgba(42, 24, 51, 0.12); }
-dt { color: #201824; font-weight: 700; }
-dd { margin: 0; }
+.nav a:focus-visible { outline-color: #fff; outline-offset: -4px; }
 
 /* Policies */
 .policy { max-width: 728px; margin: 0 auto; padding: 98px 24px 72px; }
@@ -55,12 +29,3 @@ footer { padding: 28px 24px 24px; border-top: 1px solid rgba(42, 24, 51, 0.12); 
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
 footer nav a { padding: 8px 0; }
 footer p { margin: 16px 0 0; color: #6a5d70; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
-
-@media (max-width: 760px) {
-  .wrap { padding: 52px 20px; }
-  .split, .split.flip { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .split > img, .split.flip > img { order: 1; justify-self: center; width: min(280px, 100%); }
-  .hero { min-height: min(720px, 100svh); background-size: auto, auto 62%; background-position: 0 0, center 42px; }
-  .cycle { gap: 14px; font-size: 16px; }
-  dl div { grid-template-columns: minmax(0, 1fr); }
-}
