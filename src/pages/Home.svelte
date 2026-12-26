@@ -113,6 +113,23 @@
         'radial-gradient(circle at 18% 22%, rgba(255,255,255,0.22), transparent 26%), radial-gradient(circle at 82% 26%, rgba(170,132,255,0.3), transparent 28%), radial-gradient(circle at 60% 82%, rgba(76,41,126,0.3), transparent 32%)'
     },
     {
+      id: 'tic-tac-topia',
+      title: 'Tic-Tac-Topia',
+      // A plain page in public/, so stores and link previews can read it without the app.
+      href: '/tic-tac-topia/',
+      internal: false,
+      label: 'Product',
+      description:
+        'Tic-tac-toe with hidden coins and three elements. Coming soon to iPhone and Android',
+      heroMode: 'image',
+      logo: '/tic-tac-topia/assets/crest.png',
+      heroTitle: 'Tic-Tac-Topia',
+      heroSubtitle: 'Three elements. Three in a row.',
+      heroTint:
+        'linear-gradient(135deg, rgba(2, 40, 43, 0.2), rgba(248, 223, 160, 0.2))',
+      heroImage: '/tic-tac-topia/assets/harbor.jpg'
+    },
+    {
       id: 'daylight',
       title: 'Daylight Board',
       href: '/daylight',
@@ -307,7 +324,7 @@
 
   .project-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(max(260px, 33%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(260px, 50%), 1fr));
     gap: 0;
     border-top: 1px solid rgba(42, 24, 51, 0.1);
     list-style: none;
