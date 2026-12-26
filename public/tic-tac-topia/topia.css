@@ -15,7 +15,7 @@
    --lag is the share of the scroll a layer ignores: far layers barely move, the olive branches move with the page. */
 .scene { position: relative; height: var(--scene); overflow: hidden; }
 .layer { position: absolute; inset: 0; background: 50% 100% / auto var(--art) no-repeat; }
-.sky { --lag: 0.64; background-image: linear-gradient(rgba(22, 54, 104, 0.8) 27%, transparent 46%), url('/tic-tac-topia/assets/scene/sky.webp'); }
+.sky { --lag: 0.64; background-image: radial-gradient(38% 34% at 50% 17%, rgba(22, 54, 104, 0.62) 45%, transparent), url('/tic-tac-topia/assets/scene/sky.webp'); }
 .mountains { --lag: 0.5; background-image: url('/tic-tac-topia/assets/scene/mountains.webp'); }
 h1.layer { --lag: 0.45; }
 .city { --lag: 0.3; background-image: url('/tic-tac-topia/assets/scene/city.webp'); }
@@ -63,6 +63,7 @@ html:has(.topia) { color-scheme: dark; scrollbar-color: #4d7a78 #02282b; }
   .topia { font-size: 18px; }
   .layer { background-position-x: 12%; }
   .olive { background-position-x: 100%; }
+  .sky { background-image: linear-gradient(rgba(22, 54, 104, 0.55) 24%, transparent 42%), url('/tic-tac-topia/assets/scene/sky.webp'); }
   .topia h1 { font-size: min(12.6vw, 72px); }
   .offer { top: max(100svh - 232px, 68%); }
   .offer p { font-size: clamp(15px, 4.9vw, 24px); }
