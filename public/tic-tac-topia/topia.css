@@ -1,0 +1,74 @@
+/* The game's own page: one harbor scene that sinks into one deep-sea ground. */
+@font-face { font-family: 'Eczar'; font-weight: 400 800; font-display: swap; src: url('/tic-tac-topia/assets/eczar.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 200 900; font-display: swap; src: url('/tic-tac-topia/assets/source-sans-3.woff2') format('woff2'); }
+
+.topia { --sea: #02282b; --gold: #f8dfa0; --stone: #e8e0cf; --art: max(100svh, 66.9vw); --scene: max(100svh, min(66.9vw, 118svh)); background: var(--sea); color: var(--stone); font: 400 20px/1.6 'Source Sans 3', sans-serif; }
+.topia ::selection { background: var(--gold); color: var(--sea); }
+.topia a { color: var(--gold); }
+.topia .nav { background: #011a1c; font-family: 'Inter', sans-serif; }
+.topia .nav a { color: #fff; }
+.topia footer :focus-visible { outline-color: var(--gold); }
+.topia h1, .topia h2, .topia dt { color: var(--gold); font-family: 'Eczar', serif; }
+.topia h2 { margin-bottom: 20px; font-size: clamp(34px, 4.4vw, 52px); font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; }
+
+/* Scene. The art is 1774 x 1187, anchored to the bottom, so short screens lose sky and keep the waterline.
+   --lag is the share of the scroll a layer ignores: far layers barely move, the olive branches move with the page. */
+.scene { position: relative; height: var(--scene); overflow: hidden; }
+.layer { position: absolute; inset: 0; background: 50% 100% / auto var(--art) no-repeat; }
+.sky { --lag: 0.64; background-image: radial-gradient(38% 34% at 50% 17%, rgba(22, 54, 104, 0.62) 45%, transparent), url('/tic-tac-topia/assets/scene/sky.webp'); }
+.mountains { --lag: 0.5; background-image: url('/tic-tac-topia/assets/scene/mountains.webp'); }
+h1.layer { --lag: 0.45; }
+.city { --lag: 0.3; background-image: url('/tic-tac-topia/assets/scene/city.webp'); }
+.shore { --lag: 0.14; background-image: url('/tic-tac-topia/assets/scene/shore.webp'); }
+.olive { --lag: 0; z-index: 1; background-image: url('/tic-tac-topia/assets/scene/olive.webp'); -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+.scene::after { content: ''; position: absolute; inset: 64% 0 0; background: linear-gradient(transparent, rgba(2, 40, 43, 0.62) 34%, var(--sea) 94%); }
+.topia h1 { margin: 0; padding-top: calc(42px + var(--scene) * 0.12); font-size: clamp(48px, 8vw, 96px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
+.offer { --lag: 0.14; position: absolute; z-index: 1; inset: max(100svh - 196px, var(--scene) - var(--art) * 0.33) 24px auto; text-align: center; }
+.offer p { margin: 0; text-shadow: 0 1px 10px var(--sea); font-size: 24px; line-height: 1.4; text-wrap: balance; }
+.offer .status { margin-top: 14px; color: var(--gold); font-weight: 700; }
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .layer, .offer { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0px var(--scene); }
+  }
+}
+@keyframes drift { to { transform: translateY(calc(var(--lag) * var(--scene))); } }
+
+/* Page */
+html:has(.topia) { color-scheme: dark; scrollbar-color: #4d7a78 #02282b; }
+.center, .split, .details { max-width: 1040px; margin: 0 auto; padding: clamp(48px, 6.5vw, 92px) 24px; }
+.center { text-align: center; }
+.center p { max-width: 34em; margin-inline: auto; text-wrap: pretty; }
+.cycle { display: flex; justify-content: center; gap: clamp(16px, 7vw, 88px); margin: 48px 0 0; padding: 0; list-style: none; line-height: 1.35; }
+.cycle img { width: clamp(88px, 15vw, 168px); margin-bottom: 14px; }
+.cycle b { display: block; color: var(--gold); font: 700 26px/1.2 'Eczar', serif; }
+.split { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px clamp(48px, 9vw, 112px); align-items: center; }
+.split.flip { grid-template-columns: minmax(0, 1fr) 340px; }
+.split img { border-radius: 28px; box-shadow: 0 24px 60px rgba(0, 12, 14, 0.55); }
+.split p:last-child { margin-bottom: 0; }
+.rules p { color: var(--gold); font: 500 clamp(23px, 2.7vw, 31px)/1.4 'Eczar', serif; }
+.night { width: min(768px, 100%); margin: 44px auto 32px; border-radius: 16px; }
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px clamp(48px, 8vw, 96px); }
+.details h2 { font-size: 36px; }
+.details dl { margin: 0; }
+.details dl div + div { margin-top: 22px; }
+.details dt { font-size: 22px; font-weight: 600; line-height: 1.3; }
+.details dd { margin: 2px 0 0; }
+
+/* The quay: the page ends where the water meets the stone. */
+.topia footer { padding: clamp(96px, 14vw, 200px) 24px clamp(210px, 25vw, 480px); border: 0; background: linear-gradient(var(--sea), transparent 60%), url('/tic-tac-topia/assets/scene/quay.webp') 50% 100% / max(100%, 1000px) auto no-repeat; font-size: 18px; }
+.topia footer p { color: var(--stone); font-size: 14px; letter-spacing: 0; text-transform: none; }
+
+@media (max-width: 760px) {
+  .topia { font-size: 18px; }
+  .layer { background-position-x: 12%; }
+  .olive { background-position-x: 100%; }
+  .sky { background-image: linear-gradient(rgba(22, 54, 104, 0.55) 24%, transparent 42%), url('/tic-tac-topia/assets/scene/sky.webp'); }
+  .topia h1 { font-size: min(12.6vw, 72px); }
+  .offer { top: max(100svh - 232px, 68%); }
+  .offer p { font-size: clamp(15px, 4.9vw, 24px); }
+  .split, .split.flip, .details { grid-template-columns: minmax(0, 1fr); }
+  .split img { order: 1; justify-self: center; width: min(300px, 100%); }
+  .details h2 { font-size: 30px; }
+  .night { width: 100vw; max-width: none; margin-inline: -24px; border-radius: 0; }
+}

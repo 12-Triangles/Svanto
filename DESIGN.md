@@ -142,7 +142,7 @@ A warm, low-chroma plum family on blush paper, with one saturated purple and a t
 
 **The Spent Gradient Rule.** The pink-to-orchid gradient is a mark, not a surface. One instance per view beyond the nav brand, and never behind text.
 
-**The Own Ground Rule.** A product plate takes the product's own brand ground (Daylight uses its warm cream, the default is white) and the product's own brand rules, including no shadow on a logo whose guide forbids it.
+**The Own Ground Rule.** A product plate takes the product's own brand ground (Daylight uses its warm cream, the default is white) and the product's own brand rules, including no shadow on a logo whose guide forbids it. The one exception is `/tic-tac-topia/`, which leaves the studio frame entirely; see Product Worlds.
 
 ## Typography
 
@@ -220,6 +220,18 @@ Appears only when an article has three or more section headings. On desktop a st
 
 ### Article Figures and Code
 Figures sit 32px from neighbours with muted 14px captions 10px below. Code blocks are 14px at 1.7 on a 5% plum tint with 18 by 20px padding and horizontal scroll.
+
+## Product Worlds
+
+### Tic-Tac-Topia (`public/tic-tac-topia/index.html`, `topia.css`)
+The game's own page keeps only the 12 Triangles bar from the studio frame. Its policy pages stay in the studio world.
+
+- **Ground:** deep sea `#02282b` from the scene to the footer; nav bar `#011a1c`.
+- **Text:** stone `#e8e0cf` for body, gold `#f8dfa0` for headings, links and the status line.
+- **Type:** Eczar 500 to 800 for headings, terms and the rules passage; Source Sans 3 at 20px for body (18px on phones). Both are the game's own faces.
+- **Scene (signature):** the game's harbor painting in five layers (`sky`, `mountains`, `city`, `shore`, `olive`) with the title between mountains and city. `--lag` is the share of scroll a layer ignores: 0.64, 0.5, 0.45 for the title, 0.3, 0.14, 0. Each layer is solid below its own outline, so a nearer layer always covers what a farther one would reveal. Still under reduced motion.
+- **Close:** the footer sits in the water above the game's carved stone quay.
+- **Images:** phone screens at 28px radius with one soft drop shadow; the night city at 16px and never wider than its 768px source, edge to edge on phones. No cards, rules or boxes.
 
 ## Do's and Don'ts
 
