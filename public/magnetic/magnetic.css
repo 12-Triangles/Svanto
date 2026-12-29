@@ -1,0 +1,93 @@
+/* The product page, in the app's own colours: bolt yellow, ink and coral. */
+@font-face { font-family: 'Inter'; font-weight: 900; font-style: italic; font-display: swap; src: url('/magnetic/assets/Inter-BlackItalic.woff') format('woff'); }
+
+.magnetic { --ink: #222; --yellow: #ffff5f; --coral: #ff5f69; overflow-x: hidden; background: var(--yellow); color: var(--ink); font-size: 20px; line-height: 1.5; }
+.magnetic a { color: inherit; }
+.magnetic .nav a { color: #fff; }
+.magnetic :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.magnetic ::selection { background: var(--ink); color: var(--yellow); }
+.magnetic h1, .magnetic h2 { color: inherit; }
+.magnetic h1, .how h2, .safe h2, .bolts h2 { font-style: italic; font-weight: 900; letter-spacing: -0.04em; }
+
+/* First screen */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px clamp(40px, 7vw, 110px); align-items: center; max-width: 1200px; min-height: min(100svh, 860px); margin: 0 auto; padding: 82px 32px 56px; }
+.magnetic h1 { margin: 0 0 0 -0.04em; font-size: clamp(60px, 9.6vw, 128px); line-height: 0.9; }
+.lead { max-width: 17em; margin: 28px 0 36px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.stores a { padding: 16px 24px; border-radius: 40px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.stores a:hover { background: #000; }
+.adults { margin: 20px 0 0; font-size: 17px; }
+
+/* The cards, drawn like the ones in the app */
+.demo { width: 100%; max-width: 380px; justify-self: center; }
+.pile { position: relative; height: 500px; touch-action: pan-y; }
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 20px 22px 58px; border: 6px solid var(--ink); border-radius: 28px; background: linear-gradient(transparent 38%, rgba(0, 0, 0, 0.82) 74%), var(--c); color: #fff; cursor: grab; user-select: none; -webkit-user-select: none; transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 380ms, visibility 380ms; }
+.card:nth-of-type(1) { rotate: 5deg; }
+.card:nth-of-type(2) { rotate: -4deg; }
+.card.held { cursor: grabbing; transition: none; }
+.card.gone { opacity: 0; visibility: hidden; }
+.card.right { transform: translateX(130%) rotate(18deg); }
+.card.left { transform: translateX(-130%) rotate(-18deg); }
+.card svg { position: absolute; inset: 0 10% auto; width: 80%; stroke: var(--ink); stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; }
+.card > :not(svg) { position: relative; }
+.card h2 { margin: 0; font-size: 32px; line-height: 1.15; }
+.card h2 span { font-weight: 400; }
+.card p { margin: 4px 0 12px; font-size: 15px; line-height: 20px; }
+.card b { font-size: 13px; line-height: 16px; }
+.card ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.card li { padding: 5px 12px; border-radius: 15px; background: rgba(255, 255, 255, 0.24); font-size: 15px; line-height: 20px; }
+.card .both { background: #fff; color: var(--ink); font-weight: 700; }
+.match { position: absolute; z-index: 1; inset: 28px -14px auto; padding: 14px 18px; border: 5px solid var(--ink); border-radius: 22px; background: var(--yellow); font-weight: 700; line-height: 1.3; text-align: center; rotate: -2deg; pointer-events: none; animation: snap 420ms cubic-bezier(0.2, 1.5, 0.4, 1); }
+.match[hidden] { display: none; }
+.match p { margin: 0; }
+@keyframes snap { from { opacity: 0; scale: 0.6; } }
+.done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; margin: 0; padding: 32px; border: 6px dashed var(--ink); border-radius: 28px; text-align: center; visibility: hidden; }
+.empty .done { visibility: visible; }
+.again { padding: 12px 22px; border: 0; border-radius: 30px; background: var(--ink); color: #fff; font: 700 17px/1.3 'Inter', sans-serif; cursor: pointer; }
+.controls { position: relative; z-index: 2; display: flex; justify-content: center; gap: 22px; margin-top: -38px; }
+.controls button { display: grid; place-items: center; width: 76px; height: 76px; border: 6px solid var(--ink); border-radius: 50%; cursor: pointer; transition: translate 160ms; }
+.controls button:hover { translate: 0 -3px; }
+.controls button:disabled { opacity: 0.35; cursor: default; translate: none; }
+.controls .no { background: var(--coral); }
+.controls .yes { background: #fff; }
+.controls svg { width: 28px; fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+.note { min-height: 3em; margin: 14px 0 0; font-size: 16px; text-align: center; }
+
+/* How it works */
+.how { padding: clamp(56px, 8vw, 112px) max(32px, calc((100% - 1136px) / 2)); background: var(--ink); color: #fff; }
+.how h2 { max-width: 15em; margin: 0 0 clamp(40px, 6vw, 72px); color: var(--yellow); font-size: clamp(36px, 5.4vw, 68px); line-height: 1; }
+.how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 5vw, 72px); margin: 0; padding: 0; list-style: none; }
+.how b { display: block; margin-bottom: 8px; color: var(--yellow); font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+
+/* Safety, then bolts */
+.safe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(40px, 8vw, 112px); padding: clamp(56px, 8vw, 112px) max(32px, calc((100% - 1136px) / 2)); background: #fff; }
+.safe h2, .bolts h2 { margin: 0 0 16px; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.02; }
+.safe p, .bolts p { max-width: 30em; }
+.safe a { font-weight: 700; }
+.bolts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 7vw, 96px); align-items: center; max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 112px) 32px; }
+.bolts img { width: clamp(120px, 20vw, 232px); rotate: -8deg; }
+.bolts p { margin: 0; }
+
+.magnetic footer { border-top: 6px solid var(--ink); }
+.magnetic footer p, .snap { color: var(--ink); }
+.snap { margin: 0; padding: 0 24px 28px; font-size: 14px; text-align: center; }
+
+@media (max-width: 900px) {
+  .magnetic { font-size: 18px; }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 78px 24px 40px; }
+  .magnetic h1 { font-size: min(17.4vw, 128px); }
+  .lead { margin: 18px 0 24px; }
+  .demo { max-width: min(380px, 100% - 24px); }
+  .pile { height: 460px; }
+  .how ol, .safe { grid-template-columns: minmax(0, 1fr); }
+  .how, .safe { padding-inline: 24px; }
+  .bolts { padding-inline: 24px; }
+}
+@media (max-width: 560px) {
+  .stores a { flex: 1 1 100%; text-align: center; }
+  .bolts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .controls button { transition: none; }
+  .match { animation: none; }
+}

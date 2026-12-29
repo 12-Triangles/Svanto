@@ -142,7 +142,7 @@ A warm, low-chroma plum family on blush paper, with one saturated purple and a t
 
 **The Spent Gradient Rule.** The pink-to-orchid gradient is a mark, not a surface. One instance per view beyond the nav brand, and never behind text.
 
-**The Own Ground Rule.** A product plate takes the product's own brand ground (Daylight uses its warm cream, the default is white) and the product's own brand rules, including no shadow on a logo whose guide forbids it. The one exception is `/tic-tac-topia/`, which leaves the studio frame entirely; see Product Worlds.
+**The Own Ground Rule.** A product plate takes the product's own brand ground (Daylight uses its warm cream, the default is white) and the product's own brand rules, including no shadow on a logo whose guide forbids it. The exceptions are `/tic-tac-topia/` and `/magnetic/`, which leave the studio frame entirely; see Product Worlds.
 
 ## Typography
 
@@ -232,6 +232,14 @@ The game's own page keeps only the 12 Triangles bar from the studio frame. Its p
 - **Scene (signature):** the game's harbor painting in five layers (`sky`, `mountains`, `city`, `shore`, `olive`) with the title between mountains and city. `--lag` is the share of scroll a layer ignores: 0.64, 0.5, 0.45 for the title, 0.3, 0.14, 0. Each layer is solid below its own outline, so a nearer layer always covers what a farther one would reveal. Still under reduced motion.
 - **Close:** the footer sits in the water above the game's carved stone quay.
 - **Images:** phone screens at 28px radius with one soft drop shadow; the five house paintings at 16px in one row up to 1400px wide, which scrolls sideways when it does not fit. No cards, rules or boxes.
+
+### Magnetic (`public/magnetic/index.html`, `magnetic.css`)
+The app's own page keeps only the 12 Triangles bar. Its policy and help pages stay in the studio world.
+
+- **Ground:** the app's bolt yellow `#ffff5f`, with one ink `#222` band and one white band.
+- **Accents:** coral `#ff5f69` for skip, and violet `#8a5fff` and teal `#1fb5a8` on cards only.
+- **Type:** Inter Black Italic, the app's own title face, for headings. Inter Regular and Bold for the rest.
+- **Cards (signature):** a pile of three made-up people that can be swiped or answered with buttons. Pictures are drawn in the bolt's style, flat shapes with a thick ink outline, never photos of people. Not a screenshot: the yes button shows the bolt instead of Snapchat's logo.
 
 ## Do's and Don'ts
 
