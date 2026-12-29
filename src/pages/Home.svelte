@@ -113,6 +113,23 @@
         'radial-gradient(circle at 18% 22%, rgba(255,255,255,0.22), transparent 26%), radial-gradient(circle at 82% 26%, rgba(170,132,255,0.3), transparent 28%), radial-gradient(circle at 60% 82%, rgba(76,41,126,0.3), transparent 32%)'
     },
     {
+      id: 'magnetic',
+      title: 'Magnetic',
+      // A plain page in public/, like Tic-Tac-Topia.
+      href: '/magnetic/',
+      internal: false,
+      label: 'Product',
+      description:
+        'Find new Snapchat friends who like what you like. For people 18 and over',
+      heroMode: 'image',
+      logo: '/magnetic/assets/bolt.svg',
+      heroTitle: 'Magnetic',
+      heroSubtitle: 'New Snapchat friends who like what you like',
+      heroTint:
+        'linear-gradient(135deg, rgba(255, 255, 95, 0.75), rgba(255, 255, 95, 0.4))',
+      heroImage: '/magnetic/assets/ground.svg'
+    },
+    {
       id: 'tic-tac-topia',
       title: 'Tic-Tac-Topia',
       // A plain page in public/, so stores and link previews can read it without the app.

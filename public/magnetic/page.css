@@ -1,0 +1,34 @@
+/* Shared by the Magnetic pages. The policies follow DESIGN.md; the product page adds magnetic.css. */
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 62px; }
+body { margin: 0; background: #f4eaec; color: #403547; font: 400 18px/1.75 'Inter', sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: #6f1f8f; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid #6f1f8f; outline-offset: 3px; }
+h1, h2, h3 { color: #201824; text-wrap: balance; }
+h2 { margin: 0 0 16px; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
+h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
+p { margin: 0 0 20px; }
+
+.nav { position: fixed; z-index: 2; inset: 0 0 auto; display: flex; min-height: 42px; background: #222; font-size: 16px; line-height: 1.2; }
+.nav a { display: flex; align-items: center; padding: 12px; background: linear-gradient(219.01deg, #eb6c85, #c265e8); color: #fff; font-weight: 700; text-decoration: none; text-transform: uppercase; }
+.nav a:hover { filter: brightness(1.06); }
+.nav a:focus-visible { outline-color: #fff; outline-offset: -4px; }
+
+/* Policies */
+.policy { max-width: 728px; margin: 0 auto; padding: 98px 24px 72px; }
+.policy h1 { margin: 24px 0 20px; font-size: clamp(36px, 6vw, 56px); line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+.policy h2 { margin: 48px 0 12px; font-size: 26px; }
+.policy ul, .policy ol { margin: 0 0 20px; padding-left: 1.3em; }
+.policy li { margin-bottom: 8px; }
+.back { font-size: 16px; font-weight: 700; }
+
+footer { padding: 28px 24px 24px; border-top: 1px solid rgba(42, 24, 51, 0.12); font-size: 16px; text-align: center; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
+footer nav a { padding: 8px 0; }
+footer p { margin: 16px 0 0; color: #6a5d70; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.policy h3 { margin-top: 28px; }
+.policy dt { margin-top: 28px; color: #201824; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.policy dd { margin: 6px 0 0; }
