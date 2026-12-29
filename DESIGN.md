@@ -231,7 +231,7 @@ The game's own page keeps only the 12 Triangles bar from the studio frame. Its p
 - **Type:** Eczar 500 to 800 for headings, terms and the rules passage; Source Sans 3 at 20px for body (18px on phones). Both are the game's own faces.
 - **Scene (signature):** the game's harbor painting in five layers (`sky`, `mountains`, `city`, `shore`, `olive`) with the title between mountains and city. `--lag` is the share of scroll a layer ignores: 0.64, 0.5, 0.45 for the title, 0.3, 0.14, 0. Each layer is solid below its own outline, so a nearer layer always covers what a farther one would reveal. Still under reduced motion.
 - **Close:** the footer sits in the water above the game's carved stone quay.
-- **Images:** phone screens at 28px radius with one soft drop shadow; the night city at 16px and never wider than its 768px source, edge to edge on phones. No cards, rules or boxes.
+- **Images:** phone screens at 28px radius with one soft drop shadow; the five house paintings at 16px in one row up to 1400px wide, which scrolls sideways when it does not fit. No cards, rules or boxes.
 
 ## Do's and Don'ts
 

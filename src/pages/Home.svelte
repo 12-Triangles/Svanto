@@ -120,11 +120,11 @@
       internal: false,
       label: 'Product',
       description:
-        'Tic-tac-toe with hidden coins and three elements. Coming soon to iPhone and Android',
+        'Tic-tac-toe with hidden coins and five elements. Coming soon to iPhone and Android',
       heroMode: 'image',
       logo: '/tic-tac-topia/assets/crest.png',
       heroTitle: 'Tic-Tac-Topia',
-      heroSubtitle: 'Three elements. Three in a row.',
+      heroSubtitle: 'Five elements. Three in a row.',
       heroTint:
         'linear-gradient(135deg, rgba(2, 40, 43, 0.2), rgba(248, 223, 160, 0.2))',
       heroImage: '/tic-tac-topia/assets/harbor.jpg'
