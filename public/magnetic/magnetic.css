@@ -17,17 +17,13 @@
 .hero { position: relative; isolation: isolate; display: grid; grid-template: auto 116px auto minmax(150px, 1fr) / minmax(0, 0.78fr) minmax(0, 1fr); column-gap: 32px; min-height: clamp(720px, 100svh, 900px); padding: 42px var(--side) 0; overflow: clip; touch-action: pan-y; }
 .hero.pulling { cursor: none; }
 .magnetic h1 { grid-column: 1 / -1; margin: 0 0 0 -0.03em; padding-top: 0.14em; font-size: min(20.6vw, 278px); line-height: 0.86; white-space: nowrap; }
-.pitch { position: relative; z-index: 2; grid-area: 3 / 1; }
+.pitch { position: relative; z-index: 2; grid-area: 3 / 1; padding-bottom: 20px; }
 .lead { max-width: 15em; margin: 0 0 32px; font-size: clamp(25px, 2.6vw, 36px); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
 /* The stores' own badges, unaltered. Google's file has clear space built in, which the margin takes back so both line up. */
 .stores { --badge: 54px; display: flex; flex-wrap: wrap; gap: 16px; }
 .stores a { display: block; border-radius: 8px; }
 .stores img { width: auto; max-width: none; height: var(--badge); }
 .stores .play { height: calc(var(--badge) * 250 / 168); margin: calc(var(--badge) * -41 / 168); }
-.adults { margin: 18px 0 0; font-size: 17px; }
-.hint { margin: 28px 0 0; font-weight: 700; }
-.finger { display: none; }
-@media (hover: none) { .mouse { display: none; } .finger { display: inline; } }
 
 /* Each interest is placed in percent of its own area, which keeps it clear of the text. */
 .scatter { position: relative; }
@@ -125,7 +121,7 @@
   .hero { grid-template: auto auto 464px / minmax(0, 1fr); min-height: 0; }
   .meet, .say, .safe, .cost { grid-template-columns: minmax(0, 1fr); }
   .magnetic h1 { font-size: 19.4vw; }
-  .pitch { grid-area: 2 / 1; padding-top: 32px; }
+  .pitch { grid-area: 2 / 1; padding: 32px 0 28px; }
   .lead { margin-bottom: 24px; }
   /* Below the text, in rows measured from the bottom of the yellow */
   .scatter { position: static; }
