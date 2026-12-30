@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+# Pulling a pull request merged on GitHub doesn't run post-commit, so deploy from here too.
+[ "$(git branch --show-current)" = "main" ] || exit 0
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+# The pull may have changed the packages the build needs.
+if ! git diff --quiet ORIG_HEAD HEAD -- package-lock.json; then
+  echo "post-merge: installing packages..."
+  npm ci
+fi
+
+exec "$ROOT/scripts/post-commit"
