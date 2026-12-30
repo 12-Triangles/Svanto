@@ -13,39 +13,37 @@
 .magnetic button { font-family: inherit; color: inherit; cursor: pointer; }
 .meet, .secret, .safe, .bolts { padding: clamp(64px, 8vw, 120px) var(--side); }
 
-/* First screen: the name, then the magnet */
-.hero { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); column-gap: 32px; padding: 42px var(--side) 0; overflow: clip; }
+/* First screen: the name, and interests scattered over the rest of the yellow */
+.hero { position: relative; isolation: isolate; display: grid; grid-template: auto 116px auto minmax(110px, 1fr) / minmax(0, 0.78fr) minmax(0, 1fr); column-gap: 32px; min-height: clamp(720px, 100svh, 900px); padding: 42px var(--side) 0; overflow: clip; touch-action: pan-y; }
+.hero.pulling { cursor: none; }
 .magnetic h1 { grid-column: 1 / -1; margin: 0 0 0 -0.03em; padding-top: 0.14em; font-size: min(20.6vw, 278px); line-height: 0.86; white-space: nowrap; }
-.pitch { align-self: center; padding: 56px 0 48px; }
+.pitch { position: relative; z-index: 2; grid-area: 3 / 1; }
 .lead { max-width: 15em; margin: 0 0 32px; font-size: clamp(25px, 2.6vw, 36px); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
 .stores { display: flex; flex-wrap: wrap; gap: 12px; }
 .stores a { padding: 16px 24px; border-radius: 40px; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; line-height: 1.3; text-decoration: none; }
 .stores a:hover { background: #000; }
 .adults { margin: 18px 0 0; font-size: 17px; }
-.hint { margin: 32px 0 0; font-weight: 700; }
-.pull { min-height: 3em; margin: 0; }
-.pull a { font-weight: 700; }
+.hint { margin: 28px 0 0; font-weight: 700; }
+.finger { display: none; }
+@media (hover: none) { .mouse { display: none; } .finger { display: inline; } }
 
-/* Everything in the field is placed in percent, so it scales as one drawing. */
-.field { position: relative; container-type: inline-size; align-self: end; width: 100%; max-width: 700px; aspect-ratio: 10 / 9; justify-self: end; margin-top: -24px; }
-.magnet { position: absolute; inset: 0; width: 100%; overflow: visible; stroke: var(--ink); stroke-width: 17; stroke-linejoin: round; }
-.lines { fill: none; stroke: #f1e92f; stroke-width: 12; stroke-linecap: round; }
-.shoe { transform-box: view-box; }
-.thing { position: absolute; left: var(--x); top: var(--y); width: 17cqw; margin: -8.5cqw 0 0 -8.5cqw; padding: 0; border: 0; background: none; font-size: clamp(13px, 2.5cqw, 16px); font-weight: 700; line-height: 1.2; transition: left 460ms cubic-bezier(0.6, 0, 0.9, 0.5), top 460ms cubic-bezier(0.6, 0, 0.9, 0.5); }
-.thing svg { display: block; width: 100%; overflow: visible; stroke: var(--ink); stroke-width: 17; stroke-linejoin: round; stroke-linecap: round; transition: rotate 200ms, scale 200ms; }
+/* Each interest is placed in percent of its own area, which keeps it clear of the text. */
+.scatter { position: relative; }
+.above { grid-area: 2 / 1; }
+.field { grid-area: 2 / 2 / 5 / 3; margin: 0 -24px 90px 0; }
+.below { grid-area: 4 / 1; }
+.thing { --size: clamp(34px, 4.1vw, 60px); position: absolute; z-index: 1; left: var(--x); top: var(--y); width: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.thing svg { display: block; width: 100%; overflow: visible; stroke: var(--ink); stroke-width: 17; stroke-linejoin: round; stroke-linecap: round; }
 .thing:nth-of-type(odd) svg { rotate: -7deg; }
 .thing:nth-of-type(even) svg { rotate: 6deg; }
-.thing:hover svg { rotate: 0deg; scale: 1.08; }
-.thing span { display: block; margin: 2px -1em 0; white-space: nowrap; }
-.thing[aria-pressed='true'] { z-index: 1; }
-.thing[aria-pressed='true'] span { opacity: 0; }
-.jolt .magnet .shoe { animation: jolt 300ms 440ms; }
-.jolt .thing[aria-pressed='true'] svg { animation: jolt 300ms 440ms; }
-@keyframes jolt { 30% { translate: 0 1.4%; } 65% { translate: 0 -0.7%; } }
+.thing span { display: block; width: max-content; margin-top: 3px; margin-left: 50%; translate: -50%; transition: opacity 160ms; }
+.thing.held span, .thing.crowded span { opacity: 0; }
+.magnet { position: absolute; z-index: 1; left: 0; top: 0; width: 84px; margin: -38px 0 0 -42px; overflow: visible; stroke: var(--ink); stroke-width: 10; stroke-linejoin: round; rotate: none; opacity: 0; pointer-events: none; }
+.pulling .magnet { opacity: 1; }
 
 /* The cards, drawn like the ones in the app */
 .meet { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px clamp(48px, 8vw, 130px); align-items: center; background: var(--teal); }
-.demo { scroll-margin-top: 28px; width: 100%; max-width: 400px; justify-self: center; }
+.demo { width: 100%; max-width: 400px; justify-self: center; }
 .pile { position: relative; height: 520px; touch-action: pan-y; }
 .card { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border: 7px solid var(--ink); border-radius: 30px; background: var(--ink); box-shadow: 0 0 0 3px var(--teal); cursor: grab; user-select: none; -webkit-user-select: none; transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 380ms, visibility 380ms; }
 .card[data-name='Sam'] { rotate: 5deg; }
@@ -123,13 +121,15 @@
 
 @media (max-width: 900px) {
   .magnetic { --side: 24px; font-size: 18px; }
-  .hero, .meet, .say, .safe, .cost { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template: auto auto 380px / minmax(0, 1fr); min-height: 0; }
+  .meet, .say, .safe, .cost { grid-template-columns: minmax(0, 1fr); }
   .magnetic h1 { font-size: 19.4vw; }
-  .pitch { padding: 32px 0 0; }
+  .pitch { grid-area: 2 / 1; padding-top: 32px; }
   .lead { margin-bottom: 24px; }
-  .hint { margin-top: 24px; }
-  .field { justify-self: center; margin-top: 12px; }
-  .thing { width: 18cqw; margin: -9cqw 0 0 -9cqw; }
+  .field { grid-area: 3 / 1; margin: 36px -8px 40px; }
+  .above, .below, .thing.wide { display: none; }
+  .thing { left: var(--px); top: var(--py); font-size: 13px; }
+  .magnet { width: 64px; margin: -29px 0 0 -32px; }
   .how { order: -1; }
   .demo { max-width: min(400px, 100% - 24px); }
   .pile { height: 470px; }
@@ -143,8 +143,7 @@
   .votes p { flex: 1 1 100%; margin: 4px 0 0; }
   .ten { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 12px; }
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) {
-  .card, .controls button, .thing, .thing svg, .vault i { transition: none; }
-  .match, .jolt .magnet .shoe, .jolt .thing[aria-pressed='true'] svg { animation: none; }
+  .card, .controls button, .thing span, .vault i { transition: none; }
+  .match { animation: none; }
 }

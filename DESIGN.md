@@ -238,11 +238,12 @@ The app's own page keeps only the 12 Triangles bar. Its policy and help pages st
 
 - **Ground:** the app's bolt yellow `#ffff5f` first and last. Between them, one full-width band each of teal `#1fb5a8`, ink `#222` and coral `#ff5f69`. Text is ink on every band but the ink one. Violet `#8a5fff` appears only in drawings and on cards.
 - **Type:** Inter Black Italic, the app's own title face, for headings, the full-width name, the 18+ and the covered username. Inter Regular and Bold for the rest.
-- **Drawings:** the bolt's style, flat shapes with a thick ink outline, never photos of people. One drawing per interest, shared by the magnet and the cards.
-- **Magnet (signature):** a horseshoe magnet that holds up to three interests. Tapping one pulls it over; a fourth pushes out the oldest. What it holds sorts the cards and marks what is shared, as the app does. Pottery is pulled in once on arrival. Positions are percentages of the field, so it scales as one drawing.
+- **Drawings:** the bolt's style, flat shapes with a thick ink outline, never photos of people. One drawing per interest, shared by the scatter and the cards.
+- **Magnet (signature):** the mouse, or a dragging finger, is a horseshoe magnet inside the yellow first screen. It picks up every interest it comes near, with no limit, and packs them around itself. When it leaves, or the finger lifts, they stay where they are; a reload puts them back. It is only for fun and changes nothing else on the page.
+- **Scatter:** 24 labelled interests (15 on phones), 34 to 60px, each placed in percent of its own area so it starts clear of the text. Text and store buttons stay above them and clickable. Hidden from screen readers.
 - **Cards:** a pile of three made-up people that can be swiped or answered with buttons. Not a screenshot: the yes button shows the bolt instead of Snapchat's logo.
 - **Covered username:** two halves that part only when both people have said yes. One yes never shows any of it. The name is the placeholder `your_username`, since any other could be someone's.
-- **Motion:** each movement answers a tap, except the first pull. Under reduced motion everything changes in place.
+- **Motion:** each movement answers the visitor. Under reduced motion interests snap to the magnet and stop without a settle.
 
 ## Do's and Don'ts
 
