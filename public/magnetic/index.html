@@ -21,39 +21,66 @@
     <div class="nav"><a href="/">12 Triangles</a></div>
     <main>
       <header class="hero">
+        <h1>Magnetic</h1>
         <div class="pitch">
-          <h1>Magnetic</h1>
           <p class="lead">Find new Snapchat friends who like what you like.</p>
           <div class="stores">
             <a href="https://apps.apple.com/us/app/id1618110896">Get it on the App Store</a>
             <a href="https://play.google.com/store/apps/details?id=com.triangles12.magnetic">Get it on Google Play</a>
           </div>
           <p class="adults">For people 18 and over. You need a Snapchat account.</p>
+          <p class="hint">Tap what you like. The magnet holds three.</p>
+          <p class="pull" aria-live="polite"></p>
         </div>
+        <div class="field" role="group" aria-label="Pick up to three things you like">
+          <svg class="magnet" viewBox="0 0 1000 900" aria-hidden="true">
+            <g class="lines"><path d="M332 546C150 250 740 170 598 500" /><path d="M332 546C-80 120 860-20 598 500" /><path d="M332 546C-330-20 1080-230 598 500" /></g>
+            <g class="shoe" transform="rotate(-10 500 720)">
+              <path d="M300 520v190a200 200 0 0 0 400 0V520H570v190a70 70 0 0 1-140 0V520Z" fill="#ff5f69" />
+              <path d="M300 520h130v92H300ZM570 520h130v92H570Z" fill="#fff" />
+            </g>
+          </svg>
+            <button type="button" class="thing" aria-pressed="false" data-like="Pottery" style="--x: 33%; --y: 10.56%"><svg viewBox="30 30 340 340" aria-hidden="true"><path d="M154 92h92l-14 48c52 22 76 66 76 104 0 44-34 78-66 86H158c-32-8-66-42-66-86 0-38 24-82 76-104Z" fill="#fff" /><path d="M97 214q26-26 52 0t52 0 52 0 50 0q5 16 5 30 0 14-4 26H96q-4-12-4-26 0-14 5-30Z" fill="#ffff5f" /></svg><span>Pottery</span></button>
+            <button type="button" class="thing" aria-pressed="false" data-like="Coffee" style="--x: 11%; --y: 15.56%"><svg viewBox="30 30 340 340" aria-hidden="true"><path d="M286 170h30a44 44 0 0 1 0 100h-34" fill="none"/><path d="M84 140h204v104a76 76 0 0 1-76 76h-52a76 76 0 0 1-76-76Z" fill="#fff"/><path d="M84 140h204v46H84Z" fill="#ff5f69"/><path d="M150 100q-18-22 0-44M220 100q-18-22 0-44" fill="none"/></svg><span>Coffee</span></button>
+            <button type="button" class="thing" aria-pressed="false" data-like="Indie" style="--x: 57%; --y: 11.67%"><svg viewBox="30 30 340 340" aria-hidden="true"><rect x="72" y="108" width="256" height="176" rx="22" fill="#fff" /><rect x="104" y="136" width="192" height="74" rx="12" fill="#ff5f69" /><circle cx="150" cy="173" r="21" fill="#ffff5f" /><circle cx="250" cy="173" r="21" fill="#ffff5f" /><path d="m128 284 18-42h108l18 42Z" fill="#ffff5f" /></svg><span>Indie</span></button>
+            <button type="button" class="thing" aria-pressed="false" data-like="Climbing" style="--x: 80%; --y: 12.22%"><svg viewBox="30 30 340 340" aria-hidden="true"><path d="M60 330 150 170 205 262 262 120 350 330Z" fill="#fff" /><path d="m222 218 40-98 42 100-30-18-22 24Z" fill="#ffff5f" /><circle cx="112" cy="104" r="34" fill="#ff5f69" /></svg><span>Climbing</span></button>
+            <button type="button" class="thing" aria-pressed="false" data-like="Cat Lover" style="--x: 89%; --y: 38.33%"><svg viewBox="30 30 340 340" aria-hidden="true"><path d="M86 84 158 128h84l72-44v132c0 66-50 108-114 108S86 282 86 216Z" fill="#8a5fff"/><path d="M200 236v24M200 260q-18 22-38 8M200 260q18 22 38 8" fill="none"/><path d="M150 196v10M250 196v10"/><path d="M182 226h36l-18 18Z" fill="#ffff5f"/></svg><span>Cat Lover</span></button>
+            <button type="button" class="thing" aria-pressed="false" data-like="Road Trips" style="--x: 87%; --y: 66.67%"><svg viewBox="30 30 340 340" aria-hidden="true"><path d="M48 268v-56l44-14 44-74h132l50 74 34 14v56Z" fill="#1fb5a8"/><path d="M128 196l30-46h40v46ZM222 196v-46h36l30 46Z" fill="#fff"/><circle cx="122" cy="272" r="36" fill="#fff"/><circle cx="284" cy="272" r="36" fill="#fff"/></svg><span>Road Trips</span></button>
+            <button type="button" class="thing" aria-pressed="false" data-like="Jazz" style="--x: 11%; --y: 44.44%"><svg viewBox="30 30 340 340" aria-hidden="true"><circle cx="200" cy="200" r="136" fill="#8a5fff"/><circle cx="200" cy="200" r="52" fill="#ffff5f"/><circle cx="200" cy="200" r="7"/><path d="M110 200a90 90 0 0 1 90-90M290 200a90 90 0 0 1-90 90" fill="none"/></svg><span>Jazz</span></button>
+            <button type="button" class="thing" aria-pressed="false" data-like="Baking" style="--x: 12%; --y: 75.56%"><svg viewBox="30 30 340 340" aria-hidden="true"><path d="M106 212h188l-26 118H132Z" fill="#1fb5a8"/><path d="M168 222l8 100M232 222l-8 100" fill="none"/><path d="M96 214c-26-44 12-78 44-74 6-44 114-44 120 0 32-4 70 30 44 74Z" fill="#fff"/><circle cx="200" cy="88" r="24" fill="#ff5f69"/></svg><span>Baking</span></button>
+        </div>
+      </header>
 
-        <div class="demo" role="group" aria-label="Try it with made-up people">
+      <section class="meet">
+        <div class="demo" id="meet" role="group" aria-label="Try it with made-up people">
           <div class="pile">
             <p class="done">That’s everyone. The real app has real people.<button type="button" class="again">Start over</button></p>
-            <article class="card" style="--c: #8a5fff">
-              <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M60 330 150 170 205 262 262 120 350 330Z" fill="#fff" /><path d="m222 218 40-98 42 100-30-18-22 24Z" fill="#ffff5f" /><circle cx="112" cy="104" r="34" fill="#ff5f69" /></svg>
-              <h2>Sam<span>, 31</span></h2>
-              <p>🇨🇦 Canada</p>
-              <b>You both like</b>
-              <ul><li class="both">Climbing</li><li>Road Trips</li><li>Jazz</li></ul>
+            <article class="card" data-name="Sam" style="--c: #ffff5f">
+              <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M60 330 150 170 205 262 262 120 350 330Z" fill="#fff" /><path d="m222 218 40-98 42 100-30-18-22 24Z" fill="#1fb5a8" /><circle cx="112" cy="104" r="34" fill="#ff5f69" /></svg>
+              <div>
+                <h3>Sam<span>, 31</span></h3>
+                <p>🇨🇦 Canada</p>
+                <b>Likes</b>
+                <ul><li>Climbing</li><li>Road Trips</li><li>Jazz</li></ul>
+              </div>
             </article>
-            <article class="card" style="--c: #1fb5a8">
+            <article class="card" data-name="Leo" style="--c: #8a5fff">
               <svg viewBox="0 0 400 400" aria-hidden="true"><rect x="72" y="108" width="256" height="176" rx="22" fill="#fff" /><rect x="104" y="136" width="192" height="74" rx="12" fill="#ff5f69" /><circle cx="150" cy="173" r="21" fill="#ffff5f" /><circle cx="250" cy="173" r="21" fill="#ffff5f" /><path d="m128 284 18-42h108l18 42Z" fill="#ffff5f" /></svg>
-              <h2>Leo<span>, 24</span></h2>
-              <p>🇺🇸 United States</p>
-              <b>You both like</b>
-              <ul><li class="both">Concerts</li><li class="both">Indie</li><li>Coffee</li></ul>
+              <div>
+                <h3>Leo<span>, 24</span></h3>
+                <p>🇺🇸 United States</p>
+                <b>Likes</b>
+                <ul><li>Concerts</li><li>Indie</li><li>Coffee</li></ul>
+              </div>
             </article>
-            <article class="card" style="--c: #ff5f69">
+            <article class="card" data-name="Maya" style="--c: #ff5f69">
               <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M154 92h92l-14 48c52 22 76 66 76 104 0 44-34 78-66 86H158c-32-8-66-42-66-86 0-38 24-82 76-104Z" fill="#fff" /><path d="M97 214q26-26 52 0t52 0 52 0 50 0q5 16 5 30 0 14-4 26H96q-4-12-4-26 0-14 5-30Z" fill="#ffff5f" /></svg>
-              <h2>Maya<span>, 27</span></h2>
-              <p>🇲🇽 Mexico</p>
-              <b>You both like</b>
-              <ul><li class="both">Pottery</li><li class="both">Cat Lover</li><li>Baking</li></ul>
+              <div>
+                <h3>Maya<span>, 27</span></h3>
+                <p>🇲🇽 Mexico</p>
+                <b>Likes</b>
+                <ul><li>Pottery</li><li>Cat Lover</li><li>Baking</li></ul>
+              </div>
             </article>
             <div class="match" hidden><p></p></div>
           </div>
@@ -63,34 +90,64 @@
           </div>
           <p class="note" aria-live="polite">Try it. These people are made up.</p>
         </div>
-      </header>
-
-      <section class="how">
-        <h2>No chat. No small talk with strangers. Just a yes from both of you.</h2>
-        <ol>
-          <li><b>Pick your interests</b>From Pottery to K-Pop. The people you see first have something in common with you.</li>
-          <li><b>Swipe right to ask</b>They see your card and what you share. If they’re not interested, nothing happens.</li>
-          <li><b>Both say yes</b>You get each other’s Snapchat username, and take it from there on Snapchat.</li>
-        </ol>
+        <div class="how">
+          <h2>No chat. No small talk with strangers. Just a yes from both of you.</h2>
+          <ol>
+            <li><b>Pick your interests</b>From Pottery to K-Pop. The people you see first have something in common with you.</li>
+            <li><b>Swipe right to ask</b>They see your card and what you share. If they’re not interested, nothing happens.</li>
+            <li><b>Both say yes</b>You get each other’s Snapchat username, and take it from there on Snapchat.</li>
+          </ol>
+        </div>
       </section>
 
-      <section class="safe">
-        <div>
+      <section class="secret">
+        <div class="say">
           <h2>Your username stays yours</h2>
           <p>Nobody gets it until you say yes. You can hide your age, and Magnetic never asks for your location.</p>
         </div>
+        <div class="vault"><span class="name" aria-hidden="true">your_username</span><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+        <div class="votes" role="group" aria-label="See when a username is shared">
+          <button type="button" aria-pressed="true">You say yes</button>
+          <button type="button" aria-pressed="false">They say yes</button>
+          <p aria-live="polite">One yes isn’t enough. It stays covered.</p>
+        </div>
+      </section>
+
+      <section class="safe">
+        <p class="age" aria-hidden="true">18+</p>
         <div>
           <h2>Adults only</h2>
-          <p>Magnetic is for people 18 and over. If someone seems younger, or breaks the rules, tap the flag. People review the reports.</p>
+          <p>Magnetic is for people 18 and over. If someone seems younger, or breaks the rules, tap the flag.</p>
+          <dl>
+            <div><dt>Birthday</dt><dd>You give your real one to sign up, and you can’t change it later.</dd></div>
+            <div><dt>Photos</dt><dd>Each one is checked automatically for nudity and sexual content.</dd></div>
+            <div><dt>Reports</dt><dd>People review them within 72 hours.</dd></div>
+            <div><dt>Location</dt><dd>Others see the country you choose, and nothing closer.</dd></div>
+          </dl>
           <p><a href="/magnetic/safety/">How we keep Magnetic safe</a></p>
         </div>
       </section>
 
       <section class="bolts">
-        <img src="/magnetic/assets/bolt.svg" alt="" width="232" height="250" />
-        <div>
-          <h2>Requests run on bolts</h2>
-          <p>A request costs 10. Claim 100 free bolts every day, watch a video for 75 more, or buy a pack. Saying yes to someone who asked you is always free.</p>
+        <h2>100 free bolts a day. That’s ten requests.</h2>
+        <div class="ten" aria-hidden="true">
+          <svg width="0" height="0"><symbol id="bolt" viewBox="84 76 232 250" overflow="visible"><path d="M217.35 90.1473L98.1149 209.77C96.5943 211.295 97.6748 213.898 99.8288 213.898H179.333C180.67 213.898 181.753 214.982 181.753 216.318L181.753 309.143C181.753 311.3 184.364 312.379 185.887 310.851L302.271 194.079C303.792 192.554 302.711 189.951 300.557 189.951H223.903C222.567 189.951 221.483 188.868 221.483 187.531V91.8557C221.483 89.6979 218.873 88.619 217.35 90.1473Z" /></symbol></svg>
+          <svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg><svg viewBox="0 0 232 250"><use href="#bolt" /></svg>
+        </div>
+        <div class="cost">
+          <dl>
+            <div><dt>Ask someone</dt><dd>10</dd></div>
+            <div><dt>Go back to someone you skipped</dt><dd>20</dd></div>
+            <div><dt>Boost, so your request stands out</dt><dd>100</dd></div>
+            <div><dt>Say yes to someone who asked you</dt><dd>Free</dd></div>
+          </dl>
+          <div class="get">
+            <p>Claim your 100 every day. If you want more, watch a video for 75 or buy a pack.</p>
+            <div class="stores">
+            <a href="https://apps.apple.com/us/app/id1618110896">Get it on the App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.triangles12.magnetic">Get it on Google Play</a>
+          </div>
+          </div>
         </div>
       </section>
     </main>
@@ -122,7 +179,7 @@
       const answer = (yes) => {
         const card = top();
         if (!card) return;
-        const name = card.querySelector('h2').firstChild.data;
+        const name = card.dataset.name;
         card.style.transform = '';
         card.classList.add('gone', yes ? 'right' : 'left');
         match.hidden = !yes;
@@ -132,14 +189,15 @@
           : `You skipped ${name}. They won’t know.`;
         show();
       };
-      buttons[0].onclick = () => answer(false);
-      buttons[1].onclick = () => answer(true);
-      document.querySelector('.again').onclick = () => {
+      const reset = () => {
         for (const card of pile.querySelectorAll('.card')) card.classList.remove('gone', 'left', 'right');
         match.hidden = true;
         note.textContent = 'Try it. These people are made up.';
         show();
       };
+      buttons[0].onclick = () => answer(false);
+      buttons[1].onclick = () => answer(true);
+      document.querySelector('.again').onclick = reset;
       let start = null;
       pile.onpointerdown = (event) => {
         const card = event.target.closest('.card');
@@ -163,6 +221,83 @@
         else card.style.transform = '';
       };
       show();
+      // The magnet. It holds three things, and what it holds decides who is first in the pile.
+      const slots = [[31.8, 50.5], [58.6, 45.5], [43.2, 31.5]];
+      const held = [null, null, null];
+      const oldest = [];
+      const pull = document.querySelector('.pull');
+      const field = document.querySelector('.field');
+      const rank = () => {
+        const likes = held.filter(Boolean).map((thing) => thing.dataset.like);
+        const people = [...pile.querySelectorAll('.card')].map((card) => {
+          let shared = 0;
+          for (const item of card.querySelectorAll('li')) {
+            const both = likes.includes(item.textContent);
+            item.classList.toggle('both', both);
+            if (both) shared += 1;
+          }
+          card.querySelector('b').textContent = shared ? 'You both like' : 'Likes';
+          return { card, shared };
+        });
+        people.sort((a, b) => a.shared - b.shared);
+        for (const { card } of people) match.before(card);
+        reset();
+        const first = people.at(-1);
+        if (!first.shared) {
+          pull.textContent = '';
+          return;
+        }
+        const shared = [...first.card.querySelectorAll('.both')].map((item) => item.textContent);
+        const link = document.createElement('a');
+        link.href = '#meet';
+        link.textContent = `Meet ${first.card.dataset.name}`;
+        pull.replaceChildren(`${first.card.dataset.name} likes ${new Intl.ListFormat('en').format(shared)} too. `, link);
+      };
+      const drop = (thing) => {
+        held[held.indexOf(thing)] = null;
+        oldest.splice(oldest.indexOf(thing), 1);
+        thing.setAttribute('aria-pressed', 'false');
+        thing.style.left = thing.style.top = '';
+      };
+      const pick = (thing) => {
+        if (held.includes(thing)) drop(thing);
+        else {
+          if (oldest.length === held.length) drop(oldest[0]);
+          const slot = held.indexOf(null);
+          held[slot] = thing;
+          oldest.push(thing);
+          thing.setAttribute('aria-pressed', 'true');
+          [thing.style.left, thing.style.top] = slots[slot].map((n) => `${n}%`);
+          field.classList.remove('jolt');
+          void field.offsetWidth; // Restarts the jolt.
+          field.classList.add('jolt');
+        }
+        rank();
+      };
+      for (const thing of field.querySelectorAll('.thing')) thing.onclick = () => pick(thing);
+      // One pull on arrival shows what the magnet does, unless the visitor got there first.
+      setTimeout(() => { if (!oldest.length) pick(field.querySelector('.thing')); }, 700);
+
+      // The username is uncovered only when both have said yes.
+      const votes = document.querySelectorAll('.votes button');
+      const vault = document.querySelector('.vault');
+      const count = () => {
+        const yes = [...votes].map((vote) => vote.getAttribute('aria-pressed') === 'true');
+        const open = yes.every(Boolean);
+        vault.classList.toggle('open', open);
+        vault.querySelectorAll('i').forEach((cover, i) => {
+          cover.classList.toggle('on', yes[i]);
+          cover.textContent = `${i ? 'They' : 'You'} ${yes[i] ? 'said yes' : 'haven’t said'}`;
+        });
+        document.querySelector('.votes p').textContent = open
+          ? 'Two yeses. Now you have each other’s username.'
+          : yes.some(Boolean) ? 'One yes isn’t enough. It stays covered.' : 'No yes yet. It stays covered.';
+      };
+      for (const vote of votes) vote.onclick = () => {
+        vote.setAttribute('aria-pressed', String(vote.getAttribute('aria-pressed') !== 'true'));
+        count();
+      };
+      count();
     </script>
   </body>
 </html>

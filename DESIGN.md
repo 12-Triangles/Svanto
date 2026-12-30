@@ -236,10 +236,13 @@ The game's own page keeps only the 12 Triangles bar from the studio frame. Its p
 ### Magnetic (`public/magnetic/index.html`, `magnetic.css`)
 The app's own page keeps only the 12 Triangles bar. Its policy and help pages stay in the studio world.
 
-- **Ground:** the app's bolt yellow `#ffff5f`, with one ink `#222` band and one white band.
-- **Accents:** coral `#ff5f69` for skip, and violet `#8a5fff` and teal `#1fb5a8` on cards only.
-- **Type:** Inter Black Italic, the app's own title face, for headings. Inter Regular and Bold for the rest.
-- **Cards (signature):** a pile of three made-up people that can be swiped or answered with buttons. Pictures are drawn in the bolt's style, flat shapes with a thick ink outline, never photos of people. Not a screenshot: the yes button shows the bolt instead of Snapchat's logo.
+- **Ground:** the app's bolt yellow `#ffff5f` first and last. Between them, one full-width band each of teal `#1fb5a8`, ink `#222` and coral `#ff5f69`. Text is ink on every band but the ink one. Violet `#8a5fff` appears only in drawings and on cards.
+- **Type:** Inter Black Italic, the app's own title face, for headings, the full-width name, the 18+ and the covered username. Inter Regular and Bold for the rest.
+- **Drawings:** the bolt's style, flat shapes with a thick ink outline, never photos of people. One drawing per interest, shared by the magnet and the cards.
+- **Magnet (signature):** a horseshoe magnet that holds up to three interests. Tapping one pulls it over; a fourth pushes out the oldest. What it holds sorts the cards and marks what is shared, as the app does. Pottery is pulled in once on arrival. Positions are percentages of the field, so it scales as one drawing.
+- **Cards:** a pile of three made-up people that can be swiped or answered with buttons. Not a screenshot: the yes button shows the bolt instead of Snapchat's logo.
+- **Covered username:** two halves that part only when both people have said yes. One yes never shows any of it. The name is the placeholder `your_username`, since any other could be someone's.
+- **Motion:** each movement answers a tap, except the first pull. Under reduced motion everything changes in place.
 
 ## Do's and Don'ts
 
