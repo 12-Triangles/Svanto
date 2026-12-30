@@ -236,10 +236,15 @@ The game's own page keeps only the 12 Triangles bar from the studio frame. Its p
 ### Magnetic (`public/magnetic/index.html`, `magnetic.css`)
 The app's own page keeps only the 12 Triangles bar. Its policy and help pages stay in the studio world.
 
-- **Ground:** the app's bolt yellow `#ffff5f`, with one ink `#222` band and one white band.
-- **Accents:** coral `#ff5f69` for skip, and violet `#8a5fff` and teal `#1fb5a8` on cards only.
-- **Type:** Inter Black Italic, the app's own title face, for headings. Inter Regular and Bold for the rest.
-- **Cards (signature):** a pile of three made-up people that can be swiped or answered with buttons. Pictures are drawn in the bolt's style, flat shapes with a thick ink outline, never photos of people. Not a screenshot: the yes button shows the bolt instead of Snapchat's logo.
+- **Ground:** the app's bolt yellow `#ffff5f` first and last. Between them, one full-width band each of teal `#1fb5a8`, ink `#222` and coral `#ff5f69`. Text is ink on every band but the ink one. Violet `#8a5fff` appears only in drawings and on cards.
+- **Type:** Inter Black Italic, the app's own title face, for headings, the full-width name, the 18+ and the covered username. Inter Regular and Bold for the rest.
+- **Drawings:** the bolt's style, flat shapes with a thick ink outline, never photos of people. One drawing per interest, shared by the scatter and the cards.
+- **Magnet (signature):** the mouse, or a dragging finger, is a horseshoe magnet inside the yellow first screen. Its poles swing to point the way it moves. It picks up every interest it comes near, with no limit, and packs them around itself. When it leaves, the finger lifts, or the yellow is clicked, they stay where they are; another click switches it back on and a reload puts them back. It is only for fun and changes nothing else on the page.
+- **Scatter:** 100 of the app's 306 interests, without labels, 32 to 50px (22 to 35px on phones and tablets). Generic subjects only, never an artist, game, show or brand. They start clear of the text, and the text and store badges stay above them and clickable. Hidden from screen readers.
+- **Store badges:** Apple's and Google's own files (`app-store.svg`, `google-play.png`), never redrawn or recoloured. Same visible height, with at least a quarter of that height clear around each.
+- **Cards:** a pile of three made-up people that can be swiped or answered with buttons. Not a screenshot: the yes button shows the bolt instead of Snapchat's logo.
+- **Covered username:** two halves that part only when both people have said yes. One yes never shows any of it. The name is the placeholder `your_username`, since any other could be someone's.
+- **Motion:** each movement answers the visitor. Under reduced motion interests snap to the magnet and stop without a settle.
 
 ## Do's and Don'ts
 
